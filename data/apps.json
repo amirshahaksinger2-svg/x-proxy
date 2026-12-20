@@ -8,7 +8,25 @@
       "size": 32462468,
       "url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk",
       "delivery": "file",
-      "published_at": "2026-11-01T06:59:32Z"
+      "published_at": "2026-11-01T06:59:32Z",
+      "parts": [
+        {
+          "name": "v2rayng.part00",
+          "size": 8388608
+        },
+        {
+          "name": "v2rayng.part01",
+          "size": 8388608
+        },
+        {
+          "name": "v2rayng.part02",
+          "size": 8388608
+        },
+        {
+          "name": "v2rayng.part03",
+          "size": 7296644
+        }
+      ]
     },
     {
       "id": "nekobox",
@@ -31,5 +49,5 @@
       "published_at": "2026-11-19T07:44:59Z"
     }
   ],
-  "updated_at": "2026-12-20T22:19:05.469303+00:00"
+  "updated_at": "2026-12-20T22:38:59.409379+00:00"
 }
