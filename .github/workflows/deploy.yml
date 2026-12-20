@@ -1,0 +1,35 @@
+name: Deploy bot to Telegram Serverless
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tgcloud/**'
+      - 'tgcloud.jsonc'
+      - 'package.json'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-serverless
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install tgcloud CLI
+        run: npm install --no-save @tgcloud/cli@^0.3.0
+      - name: Deploy to Telegram Serverless
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+        run: npx tgcloud push --force
+      - name: Apply safe database migrations
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+        run: npx tgcloud migrate --safe
