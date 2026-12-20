@@ -48,16 +48,30 @@ export function appsMenu(apps) {
   return { inline_keyboard: rows };
 }
 
+async function readBytes(res) {
+  if (typeof res.arrayBuffer === 'function') return new Uint8Array(await res.arrayBuffer());
+  if (typeof res.bytes === 'function') return new Uint8Array(await res.bytes());
+  throw new Error('binary response unavailable');
+}
+
 async function downloadApk(app) {
   const total = app.size;
+  // فایل زیر سقف پاسخ fetch یکجا گرفته می‌شود.
+  if (total <= 28 * 1024 * 1024) {
+    const res = await fetch(app.url);
+    if (!res.ok) throw new Error(`download HTTP ${res.status}`);
+    const bytes = await readBytes(res);
+    if (bytes.length !== total) throw new Error(`size mismatch ${bytes.length}/${total}`);
+    return bytes;
+  }
   const bytes = new Uint8Array(total);
   for (let start = 0; start < total; start += CHUNK) {
     const end = Math.min(total - 1, start + CHUNK - 1);
     const res = await fetch(app.url, { headers: { Range: `bytes=${start}-${end}` } });
     if (!res.ok && res.status !== 206) throw new Error(`download HTTP ${res.status}`);
-    if (typeof res.arrayBuffer !== 'function') throw new Error('arrayBuffer unavailable');
-    const part = new Uint8Array(await res.arrayBuffer());
-    if (!part.length) throw new Error('empty chunk');
+    const part = await readBytes(res);
+    if (part.length === total) return part; // سرور Range را نادیده گرفته و کل فایل را داده
+    if (part.length < end - start + 1) throw new Error(`short chunk ${part.length}`);
     bytes.set(part.subarray(0, end - start + 1), start);
   }
   return bytes;

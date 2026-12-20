@@ -209,8 +209,11 @@ export default async function (callbackQuery) {
       } else {
         await sendApp(chatId, app);
       }
-    } catch {
-      await send('⚠️ ارسال فایل انجام نشد. چند دقیقه دیگر دوباره تلاش کن.', backMenu());
+    } catch (e) {
+      const detail = (await isAdmin(callbackQuery.from?.id))
+        ? '\n\nجزئیات خطا: ' + String(e && e.message || e).replace(/[_*`[\]]/g, ' ').slice(0, 200)
+        : '';
+      await send('⚠️ ارسال فایل انجام نشد. چند دقیقه دیگر دوباره تلاش کن.' + detail, backMenu());
     }
   } else if (data === 'menu:status') {
     await send(await statusText(), backMenu());
