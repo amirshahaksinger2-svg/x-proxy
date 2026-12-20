@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-20T19:38:30Z",
- "finished_at": "2026-12-20T19:38:32Z",
+ "started_at": "2026-12-20T22:47:45Z",
+ "finished_at": "2026-12-20T22:47:46Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 14346,
- "duplicates": 3404,
- "invalid": 198,
- "unique_candidates": 10942,
+ "collected": 14162,
+ "duplicates": 3448,
+ "invalid": 208,
+ "unique_candidates": 10714,
  "by_protocol": {
   "hysteria2": 2081,
-  "shadowsocks": 1637,
-  "trojan": 198,
-  "vless": 4366,
-  "vmess": 2660
+  "shadowsocks": 1557,
+  "trojan": 187,
+  "vless": 4281,
+  "vmess": 2608
  },
  "sources": [
   {
@@ -21,7 +21,7 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3183,
+   "collected": 2977,
    "duplicates": 0,
    "invalid": 0
   },
@@ -30,8 +30,8 @@
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 5146,
-   "duplicates": 1629,
+   "collected": 5136,
+   "duplicates": 1675,
    "invalid": 20
   },
   {
@@ -39,17 +39,17 @@
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 1276,
-   "duplicates": 7,
-   "invalid": 74
+   "collected": 1309,
+   "duplicates": 14,
+   "invalid": 85
   },
   {
    "name": "barry-far trojan",
    "protocol": "trojan",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
    "status": "ok",
-   "collected": 259,
-   "duplicates": 89,
+   "collected": 251,
+   "duplicates": 86,
    "invalid": 4
   },
   {
@@ -57,9 +57,9 @@
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2298,
-   "duplicates": 1572,
-   "invalid": 22
+   "collected": 2305,
+   "duplicates": 1566,
+   "invalid": 21
   },
   {
    "name": "MatinGhanbari hysteria2",
