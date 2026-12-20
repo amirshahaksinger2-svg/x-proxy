@@ -51,7 +51,30 @@ export function appsMenu(apps) {
 async function readBytes(res) {
   if (typeof res.arrayBuffer === 'function') return new Uint8Array(await res.arrayBuffer());
   if (typeof res.bytes === 'function') return new Uint8Array(await res.bytes());
+  // پاسخ fetch در Serverless متن/استریم است؛ بدنه را تکه‌تکه می‌خوانیم.
+  if (res.body) {
+    const parts = [];
+    let length = 0;
+    for await (const chunk of res.body) {
+      const part = chunk instanceof Uint8Array
+        ? chunk
+        : Uint8Array.from(String(chunk), (c) => c.charCodeAt(0) & 0xff);
+      parts.push(part);
+      length += part.length;
+    }
+    const bytes = new Uint8Array(length);
+    let offset = 0;
+    for (const part of parts) { bytes.set(part, offset); offset += part.length; }
+    return bytes;
+  }
   throw new Error('binary response unavailable');
+}
+
+function assertApk(bytes, app) {
+  // APK یک فایل ZIP است و باید با PK شروع شود؛ اگر خواندن باینری خراب شده باشد ارسال نمی‌شود.
+  if (bytes.length !== app.size || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
+    throw new Error(`invalid apk bytes ${bytes.length}/${app.size}`);
+  }
 }
 
 async function downloadApk(app) {
@@ -102,6 +125,7 @@ export async function sendApp(chatId, app) {
   }
   await api.sendMessage({ chat_id: chatId, text: `⏳ در حال آماده‌سازی فایل ${app.name} نسخه ${app.version}… چند لحظه صبر کن.` });
   const bytes = await downloadApk(app);
+  assertApk(bytes, app);
   const sent = await api.sendDocument({
     chat_id: chatId,
     document: new InputFile(bytes, app.file_name, { type: 'application/vnd.android.package-archive' }),
