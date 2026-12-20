@@ -1,0 +1,17 @@
+{
+ "updated_at": "2026-12-20T19:36:09Z",
+ "subsystems": {
+  "telegram": {
+   "healthy_total": 462,
+   "by_protocol": {
+    "mtproto": 448,
+    "socks5": 14,
+    "http": 0,
+    "https": 0
+   },
+   "avg_latency_ms": 879,
+   "new_since_last_publish": 462,
+   "removed_since_last_publish": 0
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "updated_at": "2026-12-20T19:36:09Z",
+ "telegram": {
+  "subsystem": "telegram",
+  "started_at": "2026-12-20T19:35:49Z",
+  "finished_at": "2026-12-20T19:36:09Z",
+  "tested": 598,
+  "healthy_total": 462,
+  "preserved_previous_healthy": 0,
+  "by_protocol_healthy": {
+   "mtproto": 448,
+   "socks5": 14
+  },
+  "results": {
+   "mtproto": {
+    "tested": 555,
+    "success": 448,
+    "failed": 34,
+    "unknown": 73,
+    "avg_latency_ms": 825
+   },
+   "socks5": {
+    "tested": 43,
+    "success": 14,
+    "failed": 7,
+    "unknown": 22,
+    "avg_latency_ms": 2594
+   }
+  }
+ },
+ "vpn": {}
+}
