@@ -1,0 +1,7 @@
+.tgcloud/
+node_modules/
+.env
+*.log
+__pycache__/
+data/telegram/candidates.json
+data/vpn/candidates.json

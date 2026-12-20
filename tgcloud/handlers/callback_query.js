@@ -1,0 +1,281 @@
+import { api, db, tasks, cache, kv } from 'sdk';
+import { eq, and, asc, desc, inArray } from 'sdk/db';
+import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
+import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '../lib/menu.js';
+import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount } from '../lib/users.js';
+import { isMember, joinPrompt } from '../lib/membership.js';
+import { syncAll } from '../lib/sync.js';
+import {
+  isAdmin, adminMenu, adminStatsText, subsystemReportText, historyText,
+  setAdminState, logOperation, usersPage, setBlocked,
+} from '../lib/admin.js';
+
+const TABLES = { telegram: telegramProxies, vpn: vpnConfigs };
+const PROTOCOLS = {
+  telegram: ['mtproto', 'socks5', 'http', 'https'],
+  vpn: ['vless', 'vmess', 'trojan', 'shadowsocks', 'hysteria2'],
+};
+
+function fmtDate(value) {
+  if (!value) return '—';
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime()) ? '—' : d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+}
+
+function itemText(item, left) {
+  return [
+    `🔹 پروتکل: ${PROTOCOL_LABELS[item.protocol] || item.protocol}`,
+    `✅ وضعیت: سالم`,
+    `⚡ تأخیر: ${item.latencyMs != null ? item.latencyMs + ' میلی‌ثانیه' : '—'}`,
+    `🕒 آخرین تست: ${fmtDate(item.lastTestedAt)}`,
+    left === Infinity ? '🎟 سهمیه امروز: نامحدود' : `🎟 سهمیه باقی‌مانده امروز: ${left}`,
+    '',
+    'برای کپی روی لینک بزن:',
+    `\`${item.link}\``,
+  ].join('\n');
+}
+
+async function pickItem(subsystem, protocol, mode, userId) {
+  const table = TABLES[subsystem];
+  const conditions = [eq(table.status, 'healthy')];
+  if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
+  else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
+  const where = conditions.length > 1 ? and(...conditions) : conditions[0];
+  const total = await db.$count(table, where);
+  if (!total) return null;
+  // مواردی که همین کاربر اخیراً گرفته دوباره داده نمی‌شوند.
+  let recent = [];
+  try { recent = (await kv.get(`recent:${subsystem}:${userId}`)) || []; } catch { recent = []; }
+  let item = null;
+  if (mode === 'fastest' || mode === 'latest') {
+    let query = db.select().from(table).where(where);
+    query = mode === 'fastest'
+      ? query.orderBy(asc(table.latencyMs))
+      : query.orderBy(desc(table.lastHealthyAt), desc(table.id));
+    const rows = await query.limit(30).all();
+    item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
+  } else {
+    const rows = await db.select().from(table).where(where).limit(total).all();
+    const fresh = rows.filter((r) => !recent.includes(r.id));
+    const pool = fresh.length ? fresh : rows;
+    item = pool[Math.floor(Math.random() * pool.length)] || null;
+  }
+  if (item) {
+    try {
+      await kv.set(`recent:${subsystem}:${userId}`,
+        [item.id, ...recent.filter((id) => id !== item.id)].slice(0, 30),
+        { ttl: 7 * 24 * 3600 });
+    } catch { /* ثبت اخیرها نباید تحویل را متوقف کند */ }
+  }
+  return item;
+}
+
+async function deliver(send, userId, subsystem, protocol, mode, free = false, prefix = '', newMessage = false) {
+  const out = newMessage ? (text, kb) => send(text, kb, true) : send;
+  const userRow = await db.select().from(users).where(eq(users.telegramId, userId)).get();
+  if (userRow?.blocked) {
+    await out('⛔ دسترسی شما مسدود شده است.', backMenu());
+    return;
+  }
+  if (!(await isMember(userId))) {
+    const prompt = joinPrompt();
+    await out(prompt.text, prompt.reply_markup);
+    return;
+  }
+  const left = await quotaLeft(subsystem, userId);
+  if (!free && left <= 0) {
+    await out(`🎟 سهمیه امروزت تمام شد (${DAILY_QUOTA[subsystem]} مورد). فردا دوباره می‌توانی بگیری.`, backMenu());
+    return;
+  }
+  const item = await pickItem(subsystem, protocol, mode, userId);
+  if (!item) {
+    await out('فعلاً مورد سالمی در این بخش نیست. چند دقیقه دیگر دوباره تلاش کن.', backMenu());
+    return;
+  }
+  if (!free) await useQuota(subsystem, userId);
+  await out(prefix + itemText(item, free ? left : left - 1),
+             itemMenu(subsystem, protocol, mode, item));
+}
+
+async function statusText() {
+  const lines = ['📊 وضعیت مخزن X-Proxy', ''];
+  for (const subsystem of ['telegram', 'vpn']) {
+    const table = TABLES[subsystem];
+    lines.push(subsystem === 'telegram' ? '📡 پروکسی تلگرام:' : '🌐 کانفیگ VPN:');
+    let total = 0;
+    for (const protocol of PROTOCOLS[subsystem]) {
+      const n = await db.$count(table, and(eq(table.status, 'healthy'), eq(table.protocol, protocol)));
+      total += n;
+      lines.push(`• ${PROTOCOL_LABELS[protocol]}: ${n}`);
+    }
+    lines.push(`جمع سالم: ${total}`);
+    const row = await db.select().from(settings)
+      .where(eq(settings.key, `last_sync_${subsystem}`)).get();
+    lines.push(`🕒 آخرین به‌روزرسانی: ${row?.value ? fmtDate(row.value) : '—'}`, '');
+  }
+  lines.push('به‌روزرسانی خودکار: هر ۱۵ دقیقه');
+  return lines.join('\n');
+}
+
+export default async function (callbackQuery) {
+  const chatId = callbackQuery.message?.chat?.id;
+  const data = callbackQuery.data || '';
+  await api.answerCallbackQuery({ callback_query_id: callbackQuery.id });
+  if (!chatId) return;
+  await registerUser(callbackQuery.from);
+  if (await isRateLimited(callbackQuery.from?.id)) return;
+
+  // ویرایش همان پیام به‌جای ارسال پیام جدید
+  const messageId = callbackQuery.message?.message_id;
+  const send = async (text, reply_markup, forceNew = false) => {
+    if (messageId && !forceNew) {
+      try {
+        return await api.editMessageText({
+          chat_id: chatId, message_id: messageId, text, reply_markup, parse_mode: 'Markdown',
+        });
+      } catch { /* اگر ویرایش ممکن نبود، پیام جدید ارسال می‌شود */ }
+    }
+    return api.sendMessage({ chat_id: chatId, text, reply_markup, parse_mode: 'Markdown' });
+  };
+
+  if (data === 'menu:main') {
+    await send('از منوی زیر انتخاب کن 👇', mainMenu(await isAdmin(callbackQuery.from?.id)));
+  } else if (data === 'menu:telegram') {
+    await send('📡 پروکسی تلگرام — پروتکل را انتخاب کن:', subsystemMenu('telegram'));
+  } else if (data === 'menu:vpn') {
+    await send('🌐 کانفیگ VPN — پروتکل را انتخاب کن:', subsystemMenu('vpn'));
+  } else if (data === 'menu:latest') {
+    await send('🕒 آخرین موارد — کدام را می‌خواهی؟', {
+      inline_keyboard: [
+        [{ text: '📡 آخرین پروکسی', callback_data: 'get:telegram:all:latest', style: 'primary' }],
+        [{ text: '🌐 آخرین کانفیگ', callback_data: 'get:vpn:all:latest', style: 'success' }],
+        [{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
+      ],
+    });
+  } else if (data === 'menu:refresh') {
+    // بروزرسانی دستی منابع: تازه‌ترین داده تست‌شده مخزن وارد ربات می‌شود.
+    // برای جلوگیری از فشار، حداکثر هر ۶۰ ثانیه یک بار اجرا می‌شود.
+    const recent = await cache.get('refresh:lock');
+    if (recent) {
+      await send('🔄 منابع همین الان بروز هستند. یک دقیقه دیگر دوباره تلاش کن.\n\n' + await statusText(),
+        mainMenu(await isAdmin(callbackQuery.from?.id)));
+    } else {
+      await cache.set('refresh:lock', '1', { ttl: 60 });
+      await send('⏳ در حال بروزرسانی منابع…', mainMenu(await isAdmin(callbackQuery.from?.id)));
+      try { await syncAll(); } catch { /* داده قبلی حفظ می‌شود */ }
+      await send('✅ منابع بروز شد. حالا تازه‌ترین‌ها را بگیر 👇\n\n' + await statusText(),
+        mainMenu(await isAdmin(callbackQuery.from?.id)));
+    }
+  } else if (data === 'menu:referral') {
+    const uid = callbackQuery.from?.id;
+    const n = await referralCount(uid);
+    const link = `https://t.me/xconnectpro_bot?start=ref_${uid}`;
+    const shareText = 'پروکسی تلگرام و کانفیگ VPN رایگان و تست‌شده از X-Proxy بگیر 👇';
+    // لینک دعوت در پیام جدید می‌آید تا منوی قبلی سر جایش بماند.
+    await send(
+      '🎁 دعوت دوستان\n\n' +
+      'لینک دعوت اختصاصی تو:\n`' + link + '`\n\n' +
+      `👥 دعوت‌های موفق: ${n}\n` +
+      `📡 پروکسی اضافه گرفته‌شده: ${n * 3}\n` +
+      `🌐 کانفیگ اضافه گرفته‌شده: ${Math.floor(n / 2)}\n\n` +
+      'با هر دعوت ۳ پروکسی اضافه می‌گیری و با هر ۲ دعوت، ۱ کانفیگ اضافه!',
+      {
+        inline_keyboard: [
+          [
+            { text: '📋 کپی کردن لینک', copy_text: { text: link }, style: 'primary' },
+            {
+              text: '📤 ارسال برای دوستان', style: 'success',
+              url: 'https://t.me/share/url?url=' + encodeURIComponent(link) +
+                '&text=' + encodeURIComponent(shareText),
+            },
+          ],
+          [{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
+        ],
+      }, true);
+  } else if (data === 'menu:status') {
+    await send(await statusText(), backMenu());
+  } else if (data === 'menu:help') {
+    await send([
+      '📖 راهنمای X-Proxy',
+      '',
+      '📡 پروکسی تلگرام: لینک را کپی کن و در تلگرام باز کن تا پروکسی فعال شود.',
+      '🌐 کانفیگ VPN: لینک را در برنامه‌ای مثل v2rayNG، Streisand، Hiddify یا NekoBox وارد کن.',
+      '',
+      'همه پروکسی‌ها و کانفیگ‌ها هر ۱۵ دقیقه با تست واقعی بررسی می‌شوند و فقط موارد سالم نمایش داده می‌شوند.',
+      'اگر موردی کار نکرد، «🔄 یکی دیگر» را بزن.',
+    ].join('\n'), backMenu());
+  } else if (data === 'check:join') {
+    if (await isMember(callbackQuery.from?.id)) {
+      await send('✅ عضویتت تأیید شد. از منوی زیر انتخاب کن 👇',
+        mainMenu(await isAdmin(callbackQuery.from?.id)));
+    } else {
+      const prompt = joinPrompt();
+      await send('هنوز عضو کانال نیستی. اول عضو شو، بعد دوباره بررسی کن.\n\n' + prompt.text,
+        prompt.reply_markup);
+    }
+  } else if (data.startsWith('admin:')) {
+    if (!(await isAdmin(callbackQuery.from?.id))) return;
+    const action = data.slice('admin:'.length);
+    if (action === 'panel') await send('🛠 پنل مدیریت X-Proxy', adminMenu());
+    else if (action === 'stats') await send(await adminStatsText(), adminMenu());
+    else if (action.startsWith('report:')) {
+      await send(await subsystemReportText(action.split(':')[1]), adminMenu());
+    } else if (action === 'history') await send(await historyText(), adminMenu());
+    else if (action.startsWith('users:')) {
+      const page = Math.max(0, Number(action.split(':')[1]) || 0);
+      try {
+        const view = await usersPage(page);
+        await send(view.text, view.keyboard);
+      } catch (e) {
+        await send('⚠️ خطا در خواندن کاربران: ' +
+          String(e && e.message || e).replace(/[_*`\[\]]/g, ' ').slice(0, 200), adminMenu());
+      }
+    } else if (action.startsWith('toggle:')) {
+      const [, idText, pageText] = action.split(':');
+      const targetId = Number(idText);
+      const row = await db.select().from(users).where(eq(users.telegramId, targetId)).get();
+      if (row && targetId !== callbackQuery.from.id) {
+        await setBlocked(targetId, !row.blocked);
+        await logOperation(callbackQuery.from.id,
+          row.blocked ? 'رفع مسدودی کاربر' : 'مسدود کردن کاربر', String(targetId));
+      }
+      const view = await usersPage(Math.max(0, Number(pageText) || 0));
+      await send(view.text, view.keyboard);
+    }
+    else if (action === 'sync') {
+      await tasks.enqueue('syncData', {});
+      await logOperation(callbackQuery.from.id, 'همگام‌سازی فوری');
+      await send('🔄 همگام‌سازی شروع شد.', adminMenu());
+    } else if (action === 'broadcast') {
+      await setAdminState(callbackQuery.from.id, 'broadcast');
+      await send('📢 متن پیام همگانی را بفرست:', adminMenu());
+    } else if (action === 'ban' || action === 'unban') {
+      await setAdminState(callbackQuery.from.id, action);
+      await send(action === 'ban'
+        ? '🚫 آیدی عددی کاربر برای مسدود کردن را بفرست:'
+        : '✅ آیدی عددی کاربر برای رفع مسدودی را بفرست:', adminMenu());
+    }
+  } else if (data.startsWith('get:') || data.startsWith('again:')) {
+    const [, subsystem, protocol, mode] = data.split(':');
+    if (!TABLES[subsystem]) return;
+    // «یکی دیگر» در پیام جدید می‌آید؛ بقیه دکمه‌ها همان پیام را ویرایش می‌کنند.
+    await deliver(send, callbackQuery.from?.id, subsystem, protocol, mode || 'random',
+      false, '', data.startsWith('again:'));
+  } else if (data.startsWith('report:')) {
+    const [, subsystem, idText] = data.split(':');
+    const table = TABLES[subsystem];
+    if (!table) return;
+    const item = await db.select().from(table).where(eq(table.id, Number(idText))).get();
+    if (item) {
+      // بررسی: مورد گزارش‌شده از توزیع خارج می‌شود تا در چرخه تست واقعی بعدی
+      // دوباره بررسی شود؛ اگر واقعاً سالم باشد برمی‌گردد.
+      await db.update(table)
+        .set({ status: 'reported', failureCount: (item.failureCount || 0) + 1, updatedAt: new Date() })
+        .where(eq(table.id, item.id)).run();
+      await deliver(send, callbackQuery.from?.id, subsystem, item.protocol, 'random', true,
+        '🚨 گزارشت ثبت شد و مورد خراب از لیست خارج شد. جایگزین سالم 👇\n\n');
+    } else {
+      await send('این مورد دیگر در لیست نیست.', backMenu());
+    }
+  }
+}

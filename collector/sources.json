@@ -1,0 +1,61 @@
+{
+ "telegram": [
+  {
+   "name": "kort0881/telegram-proxy-collector mtproto",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt"
+  },
+  {
+   "name": "kort0881/telegram-proxy-collector socks5",
+   "protocol": "socks5",
+   "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt"
+  },
+  {
+   "name": "Surfboardv2ray/TGProto proxies",
+   "protocol": "mixed",
+   "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt"
+  },
+  {
+   "name": "Surfboardv2ray/TGProto tested",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt"
+  }
+ ],
+ "vpn": [
+  {
+   "name": "0xRadikal/Free-v2ray-Configs verified",
+   "protocol": "mixed",
+   "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt"
+  },
+  {
+   "name": "barry-far vless",
+   "protocol": "vless",
+   "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt"
+  },
+  {
+   "name": "barry-far vmess",
+   "protocol": "vmess",
+   "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt"
+  },
+  {
+   "name": "barry-far trojan",
+   "protocol": "trojan",
+   "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt"
+  },
+  {
+   "name": "barry-far shadowsocks",
+   "protocol": "shadowsocks",
+   "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt"
+  },
+  {
+   "name": "MatinGhanbari hysteria2",
+   "protocol": "hysteria2",
+   "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt"
+  },
+  {
+   "name": "morpheusadam hysteria2 bundle",
+   "protocol": "hysteria2",
+   "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+import { api, db, tasks } from 'sdk';
+import { eq } from 'sdk/db';
+import { mainMenu } from '../lib/menu.js';
+import { registerUser, isRateLimited, registerReferral } from '../lib/users.js';
+import { telegramProxies } from '../schema.js';
+import {
+  isAdmin, adminMenu, getAdminState, clearAdminState, setBlocked, logOperation,
+} from '../lib/admin.js';
+import { CONFIG } from '../lib/config.js';
+
+export default async function (message) {
+  if (!message?.chat?.id) return;
+  const text = (message.text || '').trim();
+  await registerUser(message.from);
+  const refMatch = /^\/start ref_(\d+)$/.exec(text);
+  if (refMatch && message.from?.id) {
+    const inviterId = Number(refMatch[1]);
+    if (await registerReferral(message.from.id, inviterId)) {
+      try {
+        await api.sendMessage({
+          chat_id: inviterId,
+          text: '🎉 یک دوست با لینک دعوت تو وارد شد!\n۳ پروکسی اضافه گرفتی و به کانفیگ اضافه نزدیک‌تر شدی.',
+        });
+      } catch (_) { /* اطلاع‌رسانی نباید ورود کاربر را متوقف کند */ }
+    }
+  }
+  if (await isRateLimited(message.from?.id)) return;
+
+  if (await isAdmin(message.from?.id)) {
+    const state = await getAdminState(message.from.id);
+    if (state === 'broadcast' && text && !text.startsWith('/')) {
+      await clearAdminState(message.from.id);
+      await tasks.enqueue('broadcast', { text });
+      await logOperation(message.from.id, 'پیام همگانی', text.slice(0, 100));
+      await api.sendMessage({ chat_id: message.chat.id, text: '📢 پیام همگانی در صف ارسال قرار گرفت.', reply_markup: adminMenu() });
+      return;
+    }
+    if ((state === 'ban' || state === 'unban') && /^\d+$/.test(text)) {
+      await clearAdminState(message.from.id);
+      await setBlocked(Number(text), state === 'ban');
+      await logOperation(message.from.id, state === 'ban' ? 'مسدود کردن کاربر' : 'رفع مسدودی', text);
+      await api.sendMessage({ chat_id: message.chat.id, text: state === 'ban' ? '🚫 کاربر مسدود شد.' : '✅ مسدودی کاربر رفع شد.', reply_markup: adminMenu() });
+      return;
+    }
+    if (text === '/admin') {
+      await api.sendMessage({ chat_id: message.chat.id, text: '🛠 پنل مدیریت X-Proxy', reply_markup: adminMenu() });
+      return;
+    }
+  }
+
+  if (text === '/sync' && message.from?.id === CONFIG.mainAdminId) {
+    await tasks.enqueue('syncData', {});
+    await api.sendMessage({ chat_id: message.chat.id, text: 'همگام‌سازی شروع شد ✅' });
+    return;
+  }
+
+  // اگر دیتابیس هنوز خالی است، اولین همگام‌سازی را همین حالا شروع کن.
+  try {
+    const count = await db.$count(telegramProxies, eq(telegramProxies.status, 'healthy'));
+    if (count === 0) await tasks.enqueue('syncData', {});
+  } catch (e) {
+    console.error('empty-check failed', String(e?.message || e));
+  }
+
+  await api.sendMessage({
+    chat_id: message.chat.id,
+    text:
+      'سلام 👋 به X-Proxy خوش آمدی.\n' +
+      'پروکسی تلگرام و کانفیگ VPN رایگان و تست‌شده از اینجا می‌گیری.\n' +
+      'همه موارد هر ۱۵ دقیقه دوباره تست می‌شوند و فقط سالم‌ها نمایش داده می‌شوند.',
+    reply_markup: mainMenu(await isAdmin(message.from?.id)),
+  });
+}

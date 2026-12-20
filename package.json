@@ -1,0 +1,1 @@
+{"description":"X-Proxy — tested free Telegram proxies and VPN configs","devDependencies":{"@tgcloud/cli":"^0.3.0"},"name":"x-proxy","private":true,"scripts":{"deploy":"tgcloud push","migrate":"tgcloud migrate","status":"tgcloud status"},"type":"module","version":"0.1.0"}
