@@ -9,6 +9,7 @@ export function mainMenu(isAdminUser = false) {
   const rows = [
       [{ text: '📡 پروکسی تلگرام', callback_data: 'menu:telegram', style: 'primary' }],
       [{ text: '🌐 کانفیگ VPN', callback_data: 'menu:vpn', style: 'success' }],
+      [{ text: '📥 دانلود برنامه‌ها', callback_data: 'menu:apps', style: 'success' }],
       [{ text: '🕒 آخرین موارد', callback_data: 'menu:latest', style: 'primary' }],
       [{ text: '🔄 بروزرسانی منابع', callback_data: 'menu:refresh', style: 'success' }],
       [{ text: '🎁 دعوت دوستان', callback_data: 'menu:referral', style: 'success' }],

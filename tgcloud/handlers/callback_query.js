@@ -5,6 +5,7 @@ import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '..
 import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount } from '../lib/users.js';
 import { isMember, joinPrompt } from '../lib/membership.js';
 import { syncAll } from '../lib/sync.js';
+import { loadApps, appsText, appsMenu, sendApp } from '../lib/apps.js';
 import {
   isAdmin, adminMenu, adminStatsText, subsystemReportText, historyText,
   setAdminState, logOperation, usersPage, setBlocked,
@@ -192,6 +193,25 @@ export default async function (callbackQuery) {
           [{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
         ],
       }, true);
+  } else if (data === 'menu:apps') {
+    try {
+      const apps = await loadApps();
+      await send(appsText(apps), appsMenu(apps));
+    } catch {
+      await send('⚠️ فعلاً فهرست برنامه‌ها در دسترس نیست. چند دقیقه دیگر دوباره تلاش کن.', backMenu());
+    }
+  } else if (data.startsWith('app:')) {
+    try {
+      const apps = await loadApps();
+      const app = apps.find((a) => a.id === data.slice('app:'.length));
+      if (!app) {
+        await send('⚠️ این برنامه پیدا نشد. از فهرست برنامه‌ها دوباره انتخاب کن.', backMenu());
+      } else {
+        await sendApp(chatId, app);
+      }
+    } catch {
+      await send('⚠️ ارسال فایل انجام نشد. چند دقیقه دیگر دوباره تلاش کن.', backMenu());
+    }
   } else if (data === 'menu:status') {
     await send(await statusText(), backMenu());
   } else if (data === 'menu:help') {
