@@ -14,14 +14,14 @@ function mb(size) {
 
 export async function loadApps() {
   try {
-    const cached = await kv.get('apps:list');
+    const cached = await kv.get('apps:list:v2');
     if (cached?.apps?.length) return cached.apps;
   } catch { /* کش نبود، از مخزن می‌خوانیم */ }
   const res = await fetch(`${CONFIG.repoDataBaseUrl}/apps.json`);
   if (!res.ok) throw new Error(`apps.json HTTP ${res.status}`);
   const data = await res.json();
   const apps = (data.apps || []).filter((a) => a.id && a.url);
-  try { await kv.set('apps:list', { apps }, { ttl: 600 }); } catch { /* کش اختیاری است */ }
+  try { await kv.set('apps:list:v2', { apps }, { ttl: 600 }); } catch { /* کش اختیاری است */ }
   return apps;
 }
 
@@ -79,6 +79,20 @@ function assertApk(bytes, app) {
 
 async function downloadApk(app) {
   const total = app.size;
+  // فایل‌های بالای سقف fetch به‌صورت تکه‌های ۸ مگابایتی در مخزن هستند.
+  if (app.parts?.length) {
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const part of app.parts) {
+      const res = await fetch(`${CONFIG.repoDataBaseUrl}/apps/${part.name}`);
+      if (!res.ok) throw new Error(`part HTTP ${res.status}`);
+      const chunk = await readBytes(res);
+      if (chunk.length !== part.size) throw new Error(`part size ${chunk.length}/${part.size}`);
+      bytes.set(chunk, offset);
+      offset += chunk.length;
+    }
+    return bytes;
+  }
   // فایل زیر سقف پاسخ fetch یکجا گرفته می‌شود.
   if (total <= 28 * 1024 * 1024) {
     const res = await fetch(app.url);

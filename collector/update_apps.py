@@ -33,6 +33,42 @@ def fetch_latest(repo):
         return json.load(res)
 
 
+PARTS_DIR = ROOT / "data" / "apps"
+PART_SIZE = 8 * 1024 * 1024
+# پاسخ fetch در Telegram Serverless سقف ۳۰ مگابایت دارد؛ فایل بزرگ‌تر تکه‌تکه
+# در مخزن گذاشته می‌شود تا ربات تکه‌ها را بگیرد و کنار هم بچیند.
+SPLIT_ABOVE = 28 * 1024 * 1024
+
+
+def ensure_parts(entry, old_entry):
+    if entry["delivery"] != "file" or entry["size"] <= SPLIT_ABOVE:
+        return entry
+    old_parts = (old_entry or {}).get("parts") or []
+    if (old_entry and old_entry.get("version") == entry["version"] and old_parts
+            and all((PARTS_DIR / p["name"]).exists()
+                    and (PARTS_DIR / p["name"]).stat().st_size == p["size"] for p in old_parts)):
+        entry["parts"] = old_parts
+        return entry
+    print(f"{entry['name']}: downloading APK to split into parts")
+    req = urllib.request.Request(entry["url"], headers={"User-Agent": "x-proxy-apps"})
+    with urllib.request.urlopen(req, timeout=300) as res:
+        data = res.read()
+    if len(data) != entry["size"]:
+        raise ValueError(f"downloaded {len(data)} != {entry['size']}")
+    PARTS_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in PARTS_DIR.glob(f"{entry['id']}.part*"):
+        stale.unlink()
+    parts = []
+    for i in range(0, len(data), PART_SIZE):
+        chunk = data[i:i + PART_SIZE]
+        name = f"{entry['id']}.part{i // PART_SIZE:02d}"
+        (PARTS_DIR / name).write_bytes(chunk)
+        parts.append({"name": name, "size": len(chunk)})
+    entry["parts"] = parts
+    print(f"{entry['name']}: split into {len(parts)} parts")
+    return entry
+
+
 def main():
     old = {}
     if OUT.exists():
@@ -50,7 +86,7 @@ def main():
             if not assets:
                 raise ValueError(f"no asset ending {suffix}")
             asset = assets[0]
-            apps.append({
+            entry = {
                 "id": app_id,
                 "name": name,
                 "version": rel.get("tag_name", ""),
@@ -59,7 +95,8 @@ def main():
                 "url": asset["browser_download_url"],
                 "delivery": delivery,
                 "published_at": rel.get("published_at"),
-            })
+            }
+            apps.append(ensure_parts(entry, old.get(app_id)))
             print(f"{name}: {rel.get('tag_name')} {asset['name']} {asset['size']} bytes")
         except Exception as exc:  # داده قبلی حفظ می‌شود
             print(f"{name}: FAILED ({exc}); keeping previous data")
