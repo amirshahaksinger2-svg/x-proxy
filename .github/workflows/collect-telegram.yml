@@ -1,0 +1,46 @@
+name: Collect and test Telegram proxies
+
+on:
+  schedule:
+    - cron: '3-59/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MTProto checker
+        run: pip install --quiet "git+https://github.com/alimghmi/mtproxychecker"
+      - name: Collect Telegram proxy candidates
+        run: python3 collector/collect_telegram.py
+      - name: Test Telegram proxies (real protocol tests)
+        run: python3 collector/test_telegram.py
+      - name: Publish txt/json repositories
+        run: python3 collector/publish.py
+      - name: Commit reports and healthy list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update Telegram proxy collection and test results"
+            for i in 1 2 3; do
+              if git push; then break; fi
+              git pull --rebase origin main
+              if [ "$i" = "3" ]; then git push; fi
+            done
+          fi
