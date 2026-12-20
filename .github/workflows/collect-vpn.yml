@@ -1,0 +1,50 @@
+name: Collect and test VPN configs
+
+on:
+  schedule:
+    - cron: '10-59/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sing-box
+        run: |
+          curl -fsSL -o /tmp/sing-box.tar.gz https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-linux-amd64.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          echo "SINGBOX_BIN=/tmp/sing-box-1.14.8-linux-amd64/sing-box" >> "$GITHUB_ENV"
+          /tmp/sing-box-1.14.8-linux-amd64/sing-box version
+      - name: Collect VPN config candidates
+        run: python3 collector/collect_vpn.py
+      - name: Test VPN configs (real tunnel traffic)
+        run: python3 collector/test_vpn.py
+      - name: Publish txt/json repositories
+        run: python3 collector/publish.py
+      - name: Commit reports and healthy list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update VPN config collection and test results"
+            for i in 1 2 3; do
+              if git push; then break; fi
+              git pull --rebase origin main
+              if [ "$i" = "3" ]; then git push; fi
+            done
+          fi
