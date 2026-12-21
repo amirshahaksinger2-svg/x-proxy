@@ -7,7 +7,6 @@ import { isMember, joinPrompt } from '../lib/membership.js';
 import { syncAll } from '../lib/sync.js';
 import { loadApps, appsText, appsMenu, sendApp } from '../lib/apps.js';
 import { startReportTest, hasGhToken } from '../lib/reports.js';
-import { recordDelivery } from '../lib/delivered.js';
 import {
   isAdmin, adminMenu, adminStatsText, subsystemReportText, historyText,
   setAdminState, logOperation, usersPage, setBlocked,
@@ -59,9 +58,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
     const rows = await query.limit(30).all();
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
-    // تصادفی هم از میان ۱۰۰ مورد باکیفیت‌تر (تأخیر مؤثر کمتر) انتخاب می‌شود.
-    const rows = await db.select().from(table).where(where)
-      .orderBy(asc(table.latencyMs)).limit(100).all();
+    const rows = await db.select().from(table).where(where).limit(total).all();
     const fresh = rows.filter((r) => !recent.includes(r.id));
     const pool = fresh.length ? fresh : rows;
     item = pool[Math.floor(Math.random() * pool.length)] || null;
@@ -99,7 +96,6 @@ async function deliver(send, userId, subsystem, protocol, mode, free = false, pr
     return;
   }
   if (!free) await useQuota(subsystem, userId);
-  await recordDelivery(subsystem, item, userId, userId);
   await out(prefix + itemText(item, free ? left : left - 1),
              itemMenu(subsystem, protocol, mode, item));
 }

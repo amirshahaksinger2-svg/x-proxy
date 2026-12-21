@@ -235,20 +235,10 @@ def test_batch(items, api_port):
                 if proc.poll() is not None:
                     break
                 time.sleep(0.3)
-        rounds = []
-        for _ in range(2):
-            with ThreadPoolExecutor(max_workers=50) as pool:
-                rounds.append(list(pool.map(
-                    lambda pair: delay(api_port, f"out-{pair[0]}"), valid)))
-        for idx, (_, item) in enumerate(valid):
-            samples = sorted(r[idx] for r in rounds if isinstance(r[idx], int))
-            if len(samples) >= 2:
-                median = samples[len(samples) // 2]
-                jitter = samples[-1] - samples[0]
-                # تأخیر مؤثر: میانه + جریمه نوسان و ناموفق بودن یک دور
-                results[item["hash"]] = median + jitter // 2
-            else:
-                results[item["hash"]] = None
+        with ThreadPoolExecutor(max_workers=50) as pool:
+            latencies = list(pool.map(lambda pair: delay(api_port, f"out-{pair[0]}"), valid))
+        for (_, item), latency in zip(valid, latencies):
+            results[item["hash"]] = latency
     finally:
         proc.terminate()
         try:
