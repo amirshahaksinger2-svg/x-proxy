@@ -194,10 +194,21 @@ def main():
             selected.extend(rotated[:quota])
             offsets[proto] = (start + quota) % len(pool)
 
-    results = []
+    # هر پروکسی دو بار تست می‌شود؛ فقط اگر هر دو بار سالم بود قبول است.
     with ThreadPoolExecutor(max_workers=CONCURRENCY) as pool:
-        for outcome in pool.map(run_one, selected):
-            results.append(outcome)
+        first = list(pool.map(run_one, selected))
+    with ThreadPoolExecutor(max_workers=CONCURRENCY) as pool:
+        second = list(pool.map(run_one, selected))
+    results = []
+    for (item, st1, lat1, err1, cls1), (_, st2, lat2, err2, cls2) in zip(first, second):
+        if st1 == "healthy" and st2 == "healthy":
+            lats = [x for x in (lat1, lat2) if x is not None]
+            eff = int(sum(lats) / len(lats) + (max(lats) - min(lats)) / 2) if lats else None
+            results.append((item, "healthy", eff, None, cls1))
+        elif st1 == "healthy" or st2 == "healthy":
+            results.append((item, "unknown", None, "unstable", cls1))
+        else:
+            results.append((item, st1, None, err1, cls1))
 
     tested_at = now_iso()
     healthy = {}
