@@ -1,15 +1,15 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-21T11:33:12Z",
- "finished_at": "2026-12-21T11:33:13Z",
+ "started_at": "2026-12-21T13:02:18Z",
+ "finished_at": "2026-12-21T13:02:18Z",
  "sources_checked": 4,
  "sources_ok": 4,
- "collected": 993,
- "duplicates": 400,
- "invalid": 4,
- "unique_candidates": 593,
+ "collected": 930,
+ "duplicates": 370,
+ "invalid": 6,
+ "unique_candidates": 560,
  "by_protocol": {
-  "mtproto": 548,
+  "mtproto": 515,
   "socks5": 45
  },
  "sources": [
@@ -36,18 +36,18 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 451,
-   "duplicates": 46,
-   "invalid": 1
+   "collected": 419,
+   "duplicates": 47,
+   "invalid": 2
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 354,
-   "duplicates": 354,
-   "invalid": 0
+   "collected": 323,
+   "duplicates": 323,
+   "invalid": 1
   }
  ]
 }
