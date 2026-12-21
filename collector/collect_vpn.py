@@ -24,6 +24,8 @@ TIMEOUT = 30
 MAX_BYTES = 20 * 1024 * 1024
 LINK_RE = re.compile(r"(vless|vmess|trojan|ss|hysteria2|hy2)://[^\s\"'<>]+", re.I)
 SCHEME_MAP = {"ss": "shadowsocks", "hy2": "hysteria2"}
+# کانفیگ‌های TLS ناامن در v2rayNG جدید وصل نمی‌شوند؛ از ابتدا کنار گذاشته می‌شوند.
+INSECURE_RE = re.compile(r"[?&](insecure|allowInsecure|allow_insecure)=(1|true)", re.I)
 
 
 def now_iso():
@@ -125,6 +127,10 @@ def main():
             if not line or line.startswith("#"):
                 continue
             for match in LINK_RE.finditer(line):
+                if INSECURE_RE.search(match.group(0)):
+                    entry["invalid"] += 1
+                    total_invalid += 1
+                    continue
                 item = parse_link(unquote(match.group(0)) if False else match.group(0),
                                   src["name"])
                 if item is None:
