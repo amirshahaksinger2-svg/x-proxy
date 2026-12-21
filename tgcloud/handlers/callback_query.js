@@ -15,7 +15,7 @@ import {
 const TABLES = { telegram: telegramProxies, vpn: vpnConfigs };
 const PROTOCOLS = {
   telegram: ['mtproto', 'socks5', 'http', 'https'],
-  vpn: ['vless', 'vmess', 'trojan', 'shadowsocks', 'hysteria2'],
+  vpn: ['vless', 'vmess', 'trojan', 'shadowsocks'],
 };
 
 function fmtDate(value) {
@@ -42,6 +42,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
   const conditions = [eq(table.status, 'healthy')];
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
+  else conditions.push(inArray(table.protocol, ['vless', 'vmess', 'trojan', 'shadowsocks']));
   const where = conditions.length > 1 ? and(...conditions) : conditions[0];
   const total = await db.$count(table, where);
   if (!total) return null;

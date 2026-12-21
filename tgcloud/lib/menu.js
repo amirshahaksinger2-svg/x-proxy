@@ -25,7 +25,7 @@ export function mainMenu(isAdminUser = false) {
 export function subsystemMenu(subsystem) {
   const protocols = subsystem === 'telegram'
     ? ['mtproto', 'socks5', 'http', 'https']
-    : ['vless', 'vmess', 'trojan', 'shadowsocks', 'hysteria2'];
+    : ['vless', 'vmess', 'trojan', 'shadowsocks'];
   const rows = [];
   for (let i = 0; i < protocols.length; i += 2) {
     rows.push(protocols.slice(i, i + 2).map((p, j) => ({
