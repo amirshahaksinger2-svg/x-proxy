@@ -1,0 +1,60 @@
+name: Test reported item
+
+run-name: test-report-${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        required: true
+        type: string
+      subsystem:
+        required: true
+        type: string
+      protocol:
+        required: true
+        type: string
+      link_b64:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      result: ${{ steps.test.outputs.result }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MTProto checker
+        if: inputs.subsystem == 'telegram'
+        run: pip install --quiet "git+https://github.com/alimghmi/mtproxychecker"
+      - name: Install sing-box
+        if: inputs.subsystem == 'vpn'
+        run: |
+          curl -fsSL -o /tmp/sing-box.tar.gz https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-linux-amd64.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          echo "SINGBOX_BIN=/tmp/sing-box-1.14.8-linux-amd64/sing-box" >> "$GITHUB_ENV"
+      - name: Real test of the reported item
+        id: test
+        run: python3 collector/test_one.py "${{ inputs.subsystem }}" "${{ inputs.protocol }}" "${{ inputs.link_b64 }}"
+
+  result-healthy:
+    needs: test
+    if: needs.test.outputs.result == 'healthy'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "reported item is healthy"
+
+  result-broken:
+    needs: test
+    if: needs.test.outputs.result != 'healthy'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "reported item is broken"
