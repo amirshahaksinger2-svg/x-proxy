@@ -288,8 +288,12 @@ export default async function (callbackQuery) {
     const [, subsystem, protocol, mode] = data.split(':');
     if (!TABLES[subsystem]) return;
     // «یکی دیگر» در پیام جدید می‌آید؛ بقیه دکمه‌ها همان پیام را ویرایش می‌کنند.
-    await deliver(send, callbackQuery.from?.id, subsystem, protocol, mode || 'random',
-      false, '', data.startsWith('again:'));
+    try {
+      await deliver(send, callbackQuery.from?.id, subsystem, protocol, mode || 'random',
+        false, '', data.startsWith('again:'));
+    } catch (err) {
+      await send(`⚠️ خطا در تحویل مورد: ${String(err && err.message || err).slice(0, 300)}`, backMenu());
+    }
   } else if (data.startsWith('report:')) {
     const [, subsystem, idText] = data.split(':');
     const table = TABLES[subsystem];
