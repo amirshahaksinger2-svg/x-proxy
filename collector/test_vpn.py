@@ -305,9 +305,13 @@ def main():
     tested_hashes = {item["hash"] for item in selected}
     preserved = 0
     for entry in previous:
-        # کانفیگ‌های insecure قدیمی هم حفظ نمی‌شوند (در v2rayNG جدید وصل نمی‌شوند).
+        # کانفیگ‌های insecure و VLESS بدون رمزنگاری قدیمی هم حفظ نمی‌شوند.
+        link = entry.get("link", "")
         if re.search(r"[?&](insecure|allowInsecure|allow_insecure)=(1|true)",
-                     entry.get("link", ""), re.I):
+                     link, re.I):
+            continue
+        if link.lower().startswith("vless://") and not re.search(
+                r"[?&]security=(tls|reality)", link, re.I):
             continue
         if entry["hash"] not in tested_hashes and entry["hash"] not in healthy:
             healthy[entry["hash"]] = entry

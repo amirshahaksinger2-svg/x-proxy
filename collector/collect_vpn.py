@@ -28,6 +28,16 @@ SCHEME_MAP = {"ss": "shadowsocks", "hy2": "hysteria2"}
 INSECURE_RE = re.compile(r"[?&](insecure|allowInsecure|allow_insecure)=(1|true)", re.I)
 
 
+def is_unusable(link):
+    """کانفیگ‌هایی که v2rayNG جدید رد می‌کند: TLS ناامن یا VLESS بدون رمزنگاری."""
+    if INSECURE_RE.search(link):
+        return True
+    if link.lower().startswith("vless://") and not re.search(
+            r"[?&]security=(tls|reality)", link, re.I):
+        return True
+    return False
+
+
 def now_iso():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -127,7 +137,7 @@ def main():
             if not line or line.startswith("#"):
                 continue
             for match in LINK_RE.finditer(line):
-                if INSECURE_RE.search(match.group(0)):
+                if is_unusable(match.group(0)):
                     entry["invalid"] += 1
                     total_invalid += 1
                     continue
