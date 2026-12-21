@@ -31,6 +31,7 @@ export function adminMenu() {
         { text: '🔄 همگام‌سازی فوری', callback_data: 'admin:sync', style: 'success' },
         { text: '🗂 تاریخچه عملیات', callback_data: 'admin:history' },
       ],
+      [{ text: '🔑 توکن تست گزارش خرابی', callback_data: 'admin:ghtoken', style: 'primary' }],
       [{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
     ],
   };

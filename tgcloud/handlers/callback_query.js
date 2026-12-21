@@ -6,6 +6,7 @@ import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referral
 import { isMember, joinPrompt } from '../lib/membership.js';
 import { syncAll } from '../lib/sync.js';
 import { loadApps, appsText, appsMenu, sendApp } from '../lib/apps.js';
+import { startReportTest, hasGhToken } from '../lib/reports.js';
 import {
   isAdmin, adminMenu, adminStatsText, subsystemReportText, historyText,
   setAdminState, logOperation, usersPage, setBlocked,
@@ -265,6 +266,10 @@ export default async function (callbackQuery) {
       const view = await usersPage(Math.max(0, Number(pageText) || 0));
       await send(view.text, view.keyboard);
     }
+    else if (action === 'ghtoken') {
+      await setAdminState(callbackQuery.from.id, 'ghtoken');
+      await send('🔑 توکن گیت‌هاب را در پیام بعدی بفرست؛ بعد از ذخیره، پیامت خودکار حذف می‌شود.', adminMenu());
+    }
     else if (action === 'sync') {
       await tasks.enqueue('syncData', {});
       await logOperation(callbackQuery.from.id, 'همگام‌سازی فوری');
@@ -290,13 +295,20 @@ export default async function (callbackQuery) {
     if (!table) return;
     const item = await db.select().from(table).where(eq(table.id, Number(idText))).get();
     if (item) {
-      // بررسی: مورد گزارش‌شده از توزیع خارج می‌شود تا در چرخه تست واقعی بعدی
-      // دوباره بررسی شود؛ اگر واقعاً سالم باشد برمی‌گردد.
-      await db.update(table)
-        .set({ status: 'reported', failureCount: (item.failureCount || 0) + 1, updatedAt: new Date() })
-        .where(eq(table.id, item.id)).run();
-      await deliver(send, callbackQuery.from?.id, subsystem, item.protocol, 'random', true,
-        '🚨 گزارشت ثبت شد و مورد خراب از لیست خارج شد. جایگزین سالم 👇\n\n');
+      // تست واقعی فوری در گیت‌هاب شروع می‌شود؛ جایگزین رایگان فقط وقتی
+      // داده می‌شود که خرابی واقعاً تأیید شود (نتیجه با پیام جدا می‌آید).
+      const started = await hasGhToken() &&
+        await startReportTest(callbackQuery.from?.id, chatId, subsystem, item);
+      if (started) {
+        await send('🚨 گزارشت ثبت شد و مورد همین حالا دوباره تست واقعی می‌شود. نتیجه تا چند دقیقه دیگر همین‌جا می‌آید؛ اگر واقعاً خراب بود، جایگزین رایگان می‌فرستم.', backMenu());
+      } else {
+        // تا وقتی توکن تست ذخیره نشده، رفتار قبلی حفظ می‌شود.
+        await db.update(table)
+          .set({ status: 'reported', failureCount: (item.failureCount || 0) + 1, updatedAt: new Date() })
+          .where(eq(table.id, item.id)).run();
+        await deliver(send, callbackQuery.from?.id, subsystem, item.protocol, 'random', true,
+          '🚨 گزارشت ثبت شد و مورد خراب از لیست خارج شد. جایگزین سالم 👇\n\n');
+      }
     } else {
       await send('این مورد دیگر در لیست نیست.', backMenu());
     }

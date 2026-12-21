@@ -7,6 +7,7 @@ import {
   isAdmin, adminMenu, getAdminState, clearAdminState, setBlocked, logOperation,
 } from '../lib/admin.js';
 import { CONFIG } from '../lib/config.js';
+import { setGhToken } from '../lib/reports.js';
 
 export default async function (message) {
   if (!message?.chat?.id) return;
@@ -33,6 +34,15 @@ export default async function (message) {
       await tasks.enqueue('broadcast', { text });
       await logOperation(message.from.id, 'پیام همگانی', text.slice(0, 100));
       await api.sendMessage({ chat_id: message.chat.id, text: '📢 پیام همگانی در صف ارسال قرار گرفت.', reply_markup: adminMenu() });
+      return;
+    }
+    if (state === 'ghtoken' && text && !text.startsWith('/')) {
+      await clearAdminState(message.from.id);
+      await setGhToken(text);
+      try {
+        await api.deleteMessage({ chat_id: message.chat.id, message_id: message.message_id });
+      } catch { /* حذف پیام توکن اختیاری است */ }
+      await api.sendMessage({ chat_id: message.chat.id, text: '🔑 توکن تست گزارش خرابی ذخیره شد ✅', reply_markup: adminMenu() });
       return;
     }
     if ((state === 'ban' || state === 'unban') && /^\d+$/.test(text)) {

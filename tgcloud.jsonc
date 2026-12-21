@@ -1,6 +1,7 @@
 {
   // همگام‌سازی ربات با مخزن گیت‌هاب هر ۱۵ دقیقه (UTC)
   "schedules": {
-    "sync-data": { "task": "syncData", "cron": "*/15 * * * *" }
+    "sync-data": { "task": "syncData", "cron": "*/15 * * * *" },
+    "check-reports": { "task": "checkReports", "cron": "* * * * *" }
   }
 }
