@@ -47,8 +47,21 @@ export async function setGhToken(token) {
   await kv.set('gh:token', token.trim());
 }
 
-// شروع تست؛ اگر توکن نباشد یا شروع تست خطا بدهد false برمی‌گرداند.
+// شروع تست با محدودیت ضداسپم؛ نتیجه یکی از این‌هاست:
+// started / pending / duplicate / daily / busy / failed
 export async function startReportTest(userId, chatId, subsystem, item) {
+  let pending = [];
+  try { pending = (await kv.get('reports:pending')) || []; } catch { pending = []; }
+  if (pending.some((r) => r.userId === userId && r.itemId === item.id && r.subsystem === subsystem)) {
+    return 'duplicate';
+  }
+  if (pending.some((r) => r.userId === userId)) return 'pending';
+  if (pending.length >= 20) return 'busy';
+  const day = new Date().toISOString().slice(0, 10);
+  const countKey = `reportcount:${userId}:${day}`;
+  let count = 0;
+  try { count = (await kv.get(countKey)) || 0; } catch { count = 0; }
+  if (count >= 10) return 'daily';
   const requestId = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
   const res = await gh('/actions/workflows/test-reported.yml/dispatches', {
     method: 'POST',
@@ -63,15 +76,14 @@ export async function startReportTest(userId, chatId, subsystem, item) {
       },
     }),
   });
-  if (!res || !res.ok) return false;
-  let pending = [];
-  try { pending = (await kv.get('reports:pending')) || []; } catch { pending = []; }
+  if (!res || !res.ok) return 'failed';
   pending.push({
     id: requestId, userId, chatId, subsystem,
     protocol: item.protocol, itemId: item.id, createdAt: Date.now(),
   });
   await kv.set('reports:pending', pending.slice(-100), { ttl: 3600 });
-  return true;
+  try { await kv.set(countKey, count + 1, { ttl: 2 * 24 * 3600 }); } catch { /* شمارنده اختیاری است */ }
+  return 'started';
 }
 
 async function sendReplacement(report) {

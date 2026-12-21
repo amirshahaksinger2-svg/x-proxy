@@ -297,10 +297,17 @@ export default async function (callbackQuery) {
     if (item) {
       // تست واقعی فوری در گیت‌هاب شروع می‌شود؛ جایگزین رایگان فقط وقتی
       // داده می‌شود که خرابی واقعاً تأیید شود (نتیجه با پیام جدا می‌آید).
-      const started = await hasGhToken() &&
-        await startReportTest(callbackQuery.from?.id, chatId, subsystem, item);
-      if (started) {
+      const outcome = await hasGhToken()
+        ? await startReportTest(callbackQuery.from?.id, chatId, subsystem, item)
+        : 'failed';
+      if (outcome === 'started') {
         await send('🚨 گزارشت ثبت شد و مورد همین حالا دوباره تست واقعی می‌شود. نتیجه تا چند دقیقه دیگر همین‌جا می‌آید؛ اگر واقعاً خراب بود، جایگزین رایگان می‌فرستم.', backMenu());
+      } else if (outcome === 'pending' || outcome === 'duplicate') {
+        await send('⏳ یک گزارش از تو همین حالا در حال بررسی است؛ صبر کن نتیجه‌اش بیاید، بعد اگر لازم بود دوباره گزارش بده.', backMenu());
+      } else if (outcome === 'daily') {
+        await send('🚨 سقف گزارش خرابی امروزت تمام شد (۱۰ گزارش در روز). فردا دوباره می‌توانی گزارش بدهی.', backMenu());
+      } else if (outcome === 'busy') {
+        await send('⏳ صف بررسی گزارش‌ها شلوغ است؛ چند دقیقه دیگر دوباره تلاش کن.', backMenu());
       } else {
         // تا وقتی توکن تست ذخیره نشده، رفتار قبلی حفظ می‌شود.
         await db.update(table)
