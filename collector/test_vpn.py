@@ -236,7 +236,7 @@ def test_batch(items, api_port):
                     break
                 time.sleep(0.3)
         rounds = []
-        for _ in range(3):
+        for _ in range(2):
             with ThreadPoolExecutor(max_workers=50) as pool:
                 rounds.append(list(pool.map(
                     lambda pair: delay(api_port, f"out-{pair[0]}"), valid)))
@@ -246,7 +246,7 @@ def test_batch(items, api_port):
                 median = samples[len(samples) // 2]
                 jitter = samples[-1] - samples[0]
                 # تأخیر مؤثر: میانه + جریمه نوسان و ناموفق بودن یک دور
-                results[item["hash"]] = median + jitter // 2 + (3 - len(samples)) * 150
+                results[item["hash"]] = median + jitter // 2
             else:
                 results[item["hash"]] = None
     finally:
