@@ -1,6 +1,6 @@
 {
  "subsystem": "telegram",
- "updated_at": "2026-12-21T20:26:49Z",
+ "updated_at": "2026-12-21T20:34:22Z",
  "healthy_total": 746,
  "by_protocol": {
   "mtproto": 717,
@@ -9,8 +9,8 @@
   "https": 0
  },
  "avg_latency_ms": 794,
- "new_since_last_publish": 48,
- "removed_since_last_publish": 9,
+ "new_since_last_publish": 0,
+ "removed_since_last_publish": 0,
  "last_collection": {
   "finished_at": "2026-12-21T20:26:30Z",
   "unique_candidates": 548,
