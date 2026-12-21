@@ -1,9 +1,9 @@
 {
  "offsets": {
-  "vless": 1750,
-  "vmess": 1050,
-  "trojan": 127,
-  "shadowsocks": 1050,
-  "hysteria2": 623
+  "vless": 2000,
+  "vmess": 1200,
+  "trojan": 64,
+  "shadowsocks": 1200,
+  "hysteria2": 47
  }
 }
