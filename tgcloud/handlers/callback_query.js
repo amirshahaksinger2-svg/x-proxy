@@ -95,7 +95,7 @@ async function deliver(send, userId, subsystem, protocol, mode, free = false, pr
     await out('فعلاً مورد سالمی در این بخش نیست. چند دقیقه دیگر دوباره تلاش کن.', backMenu());
     return;
   }
-  if (!free) await useQuota(subsystem, userId);
+  if (!free) { try { await useQuota(subsystem, userId); } catch { /* خرابی موقت ذخیره‌سازی نباید تحویل را متوقف کند */ } }
   await out(prefix + itemText(item, free ? left : left - 1),
              itemMenu(subsystem, protocol, mode, item));
 }
