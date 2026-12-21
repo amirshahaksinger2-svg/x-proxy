@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-21T05:00:43Z",
- "finished_at": "2026-12-21T05:00:44Z",
+ "started_at": "2026-12-21T05:21:47Z",
+ "finished_at": "2026-12-21T05:21:48Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 13034,
- "duplicates": 3500,
- "invalid": 1674,
- "unique_candidates": 9534,
+ "collected": 11727,
+ "duplicates": 3260,
+ "invalid": 2484,
+ "unique_candidates": 8467,
  "by_protocol": {
   "hysteria2": 777,
-  "shadowsocks": 1601,
-  "trojan": 176,
-  "vless": 4189,
-  "vmess": 2791
+  "shadowsocks": 1535,
+  "trojan": 174,
+  "vless": 3422,
+  "vmess": 2559
  },
  "sources": [
   {
@@ -21,18 +21,18 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3300,
+   "collected": 2767,
    "duplicates": 0,
-   "invalid": 15
+   "invalid": 51
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 5083,
-   "duplicates": 1722,
-   "invalid": 73
+   "collected": 4309,
+   "duplicates": 1572,
+   "invalid": 847
   },
   {
    "name": "barry-far vmess",
@@ -49,7 +49,7 @@
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
    "status": "ok",
    "collected": 245,
-   "duplicates": 83,
+   "duplicates": 79,
    "invalid": 10
   },
   {
@@ -58,7 +58,7 @@
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
    "collected": 2303,
-   "duplicates": 1665,
+   "duplicates": 1579,
    "invalid": 21
   },
   {
