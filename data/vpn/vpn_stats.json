@@ -1,6 +1,6 @@
 {
  "subsystem": "vpn",
- "updated_at": "2026-12-22T14:26:56Z",
+ "updated_at": "2026-12-22T16:58:59Z",
  "healthy_total": 3353,
  "by_protocol": {
   "vless": 864,

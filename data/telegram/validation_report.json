@@ -1,28 +1,28 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-22T14:26:39Z",
- "finished_at": "2026-12-22T14:26:56Z",
+ "started_at": "2026-12-22T16:58:41Z",
+ "finished_at": "2026-12-22T16:58:59Z",
  "tested": 538,
- "healthy_total": 884,
- "preserved_previous_healthy": 449,
+ "healthy_total": 431,
+ "preserved_previous_healthy": 0,
  "by_protocol_healthy": {
-  "mtproto": 836,
-  "socks5": 48
+  "mtproto": 425,
+  "socks5": 6
  },
  "results": {
   "mtproto": {
    "tested": 505,
    "success": 425,
-   "failed": 31,
-   "unknown": 49,
-   "avg_latency_ms": 612
+   "failed": 30,
+   "unknown": 50,
+   "avg_latency_ms": 710
   },
   "socks5": {
    "tested": 33,
-   "success": 10,
-   "failed": 4,
-   "unknown": 19,
-   "avg_latency_ms": 2685
+   "success": 6,
+   "failed": 5,
+   "unknown": 22,
+   "avg_latency_ms": 2197
   }
  }
 }
