@@ -277,7 +277,7 @@ export default async function (callbackQuery) {
       await send('🔄 همگام‌سازی شروع شد.', adminMenu());
     } else if (action === 'broadcast') {
       await setAdminState(callbackQuery.from.id, 'broadcast');
-      await send('📢 متن پیام همگانی را بفرست:', adminMenu());
+      await send('📢 متن پیام همگانی را بفرست، یا یک عکس با توضیح (کپشن) ارسال کن:', adminMenu());
     } else if (action === 'ban' || action === 'unban') {
       await setAdminState(callbackQuery.from.id, action);
       await send(action === 'ban'

@@ -29,6 +29,15 @@ export default async function (message) {
 
   if (await isAdmin(message.from?.id)) {
     const state = await getAdminState(message.from.id);
+    if (state === 'broadcast' && Array.isArray(message.photo) && message.photo.length) {
+      await clearAdminState(message.from.id);
+      const photo = message.photo[message.photo.length - 1].file_id;
+      const caption = (message.caption || '').trim();
+      await tasks.enqueue('broadcast', { photo, caption });
+      await logOperation(message.from.id, 'پیام همگانی تصویری', caption.slice(0, 100));
+      await api.sendMessage({ chat_id: message.chat.id, text: '📢 پیام همگانی تصویری در صف ارسال قرار گرفت.', reply_markup: adminMenu() });
+      return;
+    }
     if (state === 'broadcast' && text && !text.startsWith('/')) {
       await clearAdminState(message.from.id);
       await tasks.enqueue('broadcast', { text });

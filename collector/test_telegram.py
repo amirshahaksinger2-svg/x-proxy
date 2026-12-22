@@ -23,7 +23,7 @@ import struct
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -223,7 +223,16 @@ def main():
     previous = load_json(DATA / "tested.json", {"items": []})["items"]
     tested_hashes = {item["hash"] for item, *_ in results}
     preserved = 0
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=6)
     for entry in previous:
+        # پروکسی قدیمی حفظ نمی‌شود؛ عمر پروکسی کوتاه است و تست کهنه یعنی مرده.
+        try:
+            tested = datetime.strptime(entry.get("tested_at", ""), "%Y-%m-%dT%H:%M:%SZ")
+            tested = tested.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        if tested < cutoff:
+            continue
         if entry["hash"] not in tested_hashes and entry["hash"] not in healthy:
             healthy[entry["hash"]] = entry
             preserved += 1
