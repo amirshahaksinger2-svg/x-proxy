@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-22T02:21:54Z",
- "finished_at": "2026-12-22T02:21:55Z",
+ "started_at": "2026-12-22T09:21:18Z",
+ "finished_at": "2026-12-22T09:21:19Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 12038,
- "duplicates": 3162,
- "invalid": 2416,
- "unique_candidates": 8876,
+ "collected": 11890,
+ "duplicates": 3121,
+ "invalid": 2401,
+ "unique_candidates": 8769,
  "by_protocol": {
   "hysteria2": 765,
-  "shadowsocks": 1625,
-  "trojan": 177,
-  "vless": 3562,
-  "vmess": 2747
+  "shadowsocks": 1650,
+  "trojan": 181,
+  "vless": 3430,
+  "vmess": 2743
  },
  "sources": [
   {
@@ -21,45 +21,45 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3130,
+   "collected": 3055,
    "duplicates": 0,
-   "invalid": 47
+   "invalid": 38
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 4294,
-   "duplicates": 1542,
-   "invalid": 790
+   "collected": 4147,
+   "duplicates": 1426,
+   "invalid": 794
   },
   {
    "name": "barry-far vmess",
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 1290,
-   "duplicates": 16,
-   "invalid": 80
+   "collected": 1319,
+   "duplicates": 15,
+   "invalid": 70
   },
   {
    "name": "barry-far trojan",
    "protocol": "trojan",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
    "status": "ok",
-   "collected": 257,
-   "duplicates": 92,
-   "invalid": 10
+   "collected": 249,
+   "duplicates": 82,
+   "invalid": 16
   },
   {
    "name": "barry-far shadowsocks",
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2288,
-   "duplicates": 1497,
-   "invalid": 20
+   "collected": 2341,
+   "duplicates": 1583,
+   "invalid": 14
   },
   {
    "name": "MatinGhanbari hysteria2",
