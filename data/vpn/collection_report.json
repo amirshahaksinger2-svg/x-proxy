@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-22T09:21:18Z",
- "finished_at": "2026-12-22T09:21:19Z",
+ "started_at": "2026-12-22T17:03:10Z",
+ "finished_at": "2026-12-22T17:03:11Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 11890,
- "duplicates": 3121,
- "invalid": 2401,
- "unique_candidates": 8769,
+ "collected": 12061,
+ "duplicates": 3136,
+ "invalid": 2414,
+ "unique_candidates": 8925,
  "by_protocol": {
-  "hysteria2": 765,
-  "shadowsocks": 1650,
-  "trojan": 181,
-  "vless": 3430,
-  "vmess": 2743
+  "hysteria2": 766,
+  "shadowsocks": 1610,
+  "trojan": 187,
+  "vless": 3459,
+  "vmess": 2903
  },
  "sources": [
   {
@@ -21,45 +21,45 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3055,
+   "collected": 3431,
    "duplicates": 0,
-   "invalid": 38
+   "invalid": 44
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 4147,
-   "duplicates": 1426,
-   "invalid": 794
+   "collected": 4066,
+   "duplicates": 1384,
+   "invalid": 797
   },
   {
    "name": "barry-far vmess",
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 1319,
-   "duplicates": 15,
-   "invalid": 70
+   "collected": 1209,
+   "duplicates": 11,
+   "invalid": 63
   },
   {
    "name": "barry-far trojan",
    "protocol": "trojan",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
    "status": "ok",
-   "collected": 249,
-   "duplicates": 82,
-   "invalid": 16
+   "collected": 248,
+   "duplicates": 79,
+   "invalid": 30
   },
   {
    "name": "barry-far shadowsocks",
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2341,
-   "duplicates": 1583,
-   "invalid": 14
+   "collected": 2328,
+   "duplicates": 1647,
+   "invalid": 11
   },
   {
    "name": "MatinGhanbari hysteria2",
