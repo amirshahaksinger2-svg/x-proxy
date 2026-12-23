@@ -32,6 +32,7 @@ export function adminMenu() {
         { text: '🗂 تاریخچه عملیات', callback_data: 'admin:history' },
       ],
       [{ text: '🔑 توکن تست گزارش خرابی', callback_data: 'admin:ghtoken', style: 'primary' }],
+      [{ text: '🎟 ریست سهمیه همه کاربران', callback_data: 'admin:resetquota', style: 'success' }],
       [{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
     ],
   };

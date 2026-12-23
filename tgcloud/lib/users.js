@@ -1,6 +1,7 @@
 // ثبت و به‌روزرسانی کاربر + محدودیت نرخ برای جلوگیری از اسپم.
 import { db, cache } from 'sdk';
-import { users } from '../schema.js';
+import { users, settings } from '../schema.js';
+import { eq } from 'sdk/db';
 
 export async function registerUser(from) {
   if (!from?.id) return;
@@ -35,9 +36,27 @@ import { CONFIG } from './config.js';
 
 export const DAILY_QUOTA = { telegram: 10, vpn: 3 };
 
-function todayKey(subsystem, userId) {
+// دوره سهمیه در دیتابیس نگه داشته می‌شود تا مالک هر وقت خواست با یک دکمه
+// سهمیه همه کاربران را تازه کند (کلیدهای دوره قبلی دیگر خوانده نمی‌شوند).
+async function quotaEpoch() {
+  try {
+    const row = await db.select().from(settings)
+      .where(eq(settings.key, 'quota_epoch')).get();
+    return row?.value || '0';
+  } catch { return '0'; }
+}
+
+export async function resetAllQuotas() {
+  const now = new Date();
+  await db.insert(settings)
+    .values({ key: 'quota_epoch', value: String(now.getTime()), updatedAt: now })
+    .onConflictDoUpdate({ target: settings.key, set: { value: String(now.getTime()), updatedAt: now } })
+    .run();
+}
+
+async function todayKey(subsystem, userId) {
   const day = new Date().toISOString().slice(0, 10);
-  return `quota:${subsystem}:${userId}:${day}`;
+  return `quota:${subsystem}:${userId}:${day}:${await quotaEpoch()}`;
 }
 
 export async function referralCount(userId) {
@@ -51,20 +70,20 @@ export async function bonusTotal(subsystem, userId) {
 }
 
 export async function quotaLeft(subsystem, userId) {
-  const used = (await kv.get(todayKey(subsystem, userId))) || 0;
+  const used = (await kv.get(await todayKey(subsystem, userId))) || 0;
   const dailyLeft = Math.max(0, DAILY_QUOTA[subsystem] - used);
-  const bonusUsed = (await kv.get(`bonusused:${subsystem}:${userId}`)) || 0;
+  const bonusUsed = (await kv.get(`bonusused:${subsystem}:${userId}:${await quotaEpoch()}`)) || 0;
   const bonusLeft = Math.max(0, (await bonusTotal(subsystem, userId)) - bonusUsed);
   return dailyLeft + bonusLeft;
 }
 
 export async function useQuota(subsystem, userId) {
-  const key = todayKey(subsystem, userId);
+  const key = await todayKey(subsystem, userId);
   const used = (await kv.get(key)) || 0;
   if (used < DAILY_QUOTA[subsystem]) {
     await kv.set(key, used + 1, { ttl: 2 * 24 * 3600 });
   } else {
-    const bkey = `bonusused:${subsystem}:${userId}`;
+    const bkey = `bonusused:${subsystem}:${userId}:${await quotaEpoch()}`;
     await kv.set(bkey, ((await kv.get(bkey)) || 0) + 1);
   }
 }

@@ -2,7 +2,7 @@ import { api, db, tasks, cache, kv } from 'sdk';
 import { eq, and, asc, desc, inArray, gt } from 'sdk/db';
 import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
 import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '../lib/menu.js';
-import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount } from '../lib/users.js';
+import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount, resetAllQuotas } from '../lib/users.js';
 import { isMember, joinPrompt } from '../lib/membership.js';
 import { syncAll } from '../lib/sync.js';
 import { loadApps, appsText, appsMenu, sendApp } from '../lib/apps.js';
@@ -282,6 +282,17 @@ export default async function (callbackQuery) {
       await tasks.enqueue('syncData', {});
       await logOperation(callbackQuery.from.id, 'همگام‌سازی فوری');
       await send('🔄 همگام‌سازی شروع شد.', adminMenu());
+    } else if (action === 'resetquota') {
+      await send('🎟 سهمیه امروز همه کاربران تازه شود؟', {
+        inline_keyboard: [[
+          { text: '✅ بله، ریست کن', callback_data: 'admin:resetquota:yes', style: 'success' },
+          { text: '❌ لغو', callback_data: 'admin:panel', style: 'danger' },
+        ]],
+      });
+    } else if (action === 'resetquota:yes') {
+      await resetAllQuotas();
+      await logOperation(callbackQuery.from.id, 'ریست سهمیه همه کاربران');
+      await send('🎟 سهمیه همه کاربران تازه شد ✅', adminMenu());
     } else if (action === 'broadcast') {
       await setAdminState(callbackQuery.from.id, 'broadcast');
       await send('📢 متن پیام همگانی را بفرست، یا یک عکس با توضیح (کپشن) ارسال کن:', adminMenu());
