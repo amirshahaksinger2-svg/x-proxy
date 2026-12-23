@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-23T08:21:22Z",
- "finished_at": "2026-12-23T08:21:22Z",
+ "started_at": "2026-12-23T13:00:01Z",
+ "finished_at": "2026-12-23T13:00:01Z",
  "sources_checked": 4,
  "sources_ok": 4,
- "collected": 901,
- "duplicates": 345,
- "invalid": 4,
- "unique_candidates": 556,
+ "collected": 881,
+ "duplicates": 341,
+ "invalid": 5,
+ "unique_candidates": 540,
  "by_protocol": {
-  "mtproto": 511,
-  "socks5": 45
+  "mtproto": 506,
+  "socks5": 34
  },
  "sources": [
   {
@@ -18,16 +18,16 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
    "status": "ok",
-   "collected": 166,
+   "collected": 181,
    "duplicates": 0,
-   "invalid": 3
+   "invalid": 0
   },
   {
    "name": "kort0881/telegram-proxy-collector socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
    "status": "ok",
-   "collected": 28,
+   "collected": 17,
    "duplicates": 0,
    "invalid": 0
   },
@@ -36,18 +36,18 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 399,
-   "duplicates": 37,
-   "invalid": 1
+   "collected": 390,
+   "duplicates": 48,
+   "invalid": 3
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 308,
-   "duplicates": 308,
-   "invalid": 0
+   "collected": 293,
+   "duplicates": 293,
+   "invalid": 2
   }
  ]
 }
