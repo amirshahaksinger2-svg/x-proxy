@@ -43,6 +43,11 @@ async function pickItem(subsystem, protocol, mode, userId) {
   // فقط پروکسی تازه: تست حداکثر ۲ ساعت قدیمی؛ کهنه‌تر از آن معمولاً مرده است.
   if (subsystem === 'telegram') {
     conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 2 * 3600}`);
+    // فقط منابع تست‌شده برای ایران/ضدسانسور؛ بقیه از ایران وصل نمی‌شوند.
+    conditions.push(inArray(table.source, [
+      'zakky8 Iran', 'zakky8 censorship-resistant',
+      '0xRadikal/Free-Telegram-Proxy top100',
+    ]));
   }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
