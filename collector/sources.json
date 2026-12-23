@@ -19,6 +19,21 @@
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt"
+  },
+  {
+   "name": "0xRadikal/Free-Telegram-Proxy top100",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top100.txt"
+  },
+  {
+   "name": "zakky8 censorship-resistant",
+   "protocol": "mtproto",
+   "url": "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt"
+  },
+  {
+   "name": "zakky8 Iran",
+   "protocol": "mtproto",
+   "url": "https://zakky8.github.io/mtproto-proxy-pro/by_country/IR.txt"
   }
  ],
  "vpn": [
