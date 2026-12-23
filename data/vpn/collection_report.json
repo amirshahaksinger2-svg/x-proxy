@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-23T08:41:20Z",
- "finished_at": "2026-12-23T08:41:21Z",
+ "started_at": "2026-12-23T16:01:50Z",
+ "finished_at": "2026-12-23T16:01:51Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 11462,
- "duplicates": 2863,
- "invalid": 2345,
- "unique_candidates": 8599,
+ "collected": 11265,
+ "duplicates": 2838,
+ "invalid": 2337,
+ "unique_candidates": 8427,
  "by_protocol": {
-  "hysteria2": 753,
-  "shadowsocks": 1640,
-  "trojan": 180,
-  "vless": 3361,
-  "vmess": 2665
+  "hysteria2": 752,
+  "shadowsocks": 1741,
+  "trojan": 187,
+  "vless": 3276,
+  "vmess": 2471
  },
  "sources": [
   {
@@ -21,17 +21,17 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3254,
+   "collected": 3162,
    "duplicates": 0,
-   "invalid": 31
+   "invalid": 20
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 3892,
-   "duplicates": 1291,
+   "collected": 3809,
+   "duplicates": 1242,
    "invalid": 765
   },
   {
@@ -39,26 +39,26 @@
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 1080,
-   "duplicates": 13,
-   "invalid": 15
+   "collected": 982,
+   "duplicates": 18,
+   "invalid": 16
   },
   {
    "name": "barry-far trojan",
    "protocol": "trojan",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
    "status": "ok",
-   "collected": 231,
-   "duplicates": 65,
-   "invalid": 53
+   "collected": 248,
+   "duplicates": 75,
+   "invalid": 55
   },
   {
    "name": "barry-far shadowsocks",
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2236,
-   "duplicates": 1477,
+   "collected": 2295,
+   "duplicates": 1486,
    "invalid": 13
   },
   {
