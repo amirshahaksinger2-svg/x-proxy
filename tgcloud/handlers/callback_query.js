@@ -1,5 +1,5 @@
 import { api, db, tasks, cache, kv } from 'sdk';
-import { eq, and, asc, desc, inArray } from 'sdk/db';
+import { eq, and, asc, desc, inArray, gt } from 'sdk/db';
 import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
 import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '../lib/menu.js';
 import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount } from '../lib/users.js';
@@ -40,6 +40,10 @@ function itemText(item, left) {
 async function pickItem(subsystem, protocol, mode, userId) {
   const table = TABLES[subsystem];
   const conditions = [eq(table.status, 'healthy')];
+  // فقط پروکسی تازه: تست حداکثر ۲ ساعت قدیمی؛ کهنه‌تر از آن معمولاً مرده است.
+  if (subsystem === 'telegram') {
+    conditions.push(gt(table.lastTestedAt, new Date(Date.now() - 2 * 3600 * 1000)));
+  }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
   else conditions.push(inArray(table.protocol, ['vless', 'vmess', 'trojan', 'shadowsocks']));
@@ -58,7 +62,10 @@ async function pickItem(subsystem, protocol, mode, userId) {
     const rows = await query.limit(30).all();
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
-    const rows = await db.select().from(table).where(where).limit(total).all();
+    const rows = subsystem === 'telegram'
+      ? await db.select().from(table).where(where)
+          .orderBy(desc(table.lastTestedAt), asc(table.latencyMs)).limit(100).all()
+      : await db.select().from(table).where(where).limit(total).all();
     const fresh = rows.filter((r) => !recent.includes(r.id));
     const pool = fresh.length ? fresh : rows;
     item = pool[Math.floor(Math.random() * pool.length)] || null;
