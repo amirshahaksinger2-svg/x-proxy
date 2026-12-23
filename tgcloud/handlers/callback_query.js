@@ -1,5 +1,5 @@
 import { api, db, tasks, cache, kv } from 'sdk';
-import { eq, and, asc, desc, inArray, gt } from 'sdk/db';
+import { eq, and, asc, desc, inArray, sql } from 'sdk/db';
 import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
 import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '../lib/menu.js';
 import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount, resetAllQuotas } from '../lib/users.js';
@@ -42,7 +42,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
   const conditions = [eq(table.status, 'healthy')];
   // فقط پروکسی تازه: تست حداکثر ۲ ساعت قدیمی؛ کهنه‌تر از آن معمولاً مرده است.
   if (subsystem === 'telegram') {
-    conditions.push(gt(table.lastTestedAt, new Date(Date.now() - 2 * 3600 * 1000)));
+    conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 2 * 3600}`);
   }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
