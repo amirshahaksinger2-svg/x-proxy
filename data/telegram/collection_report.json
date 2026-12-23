@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-23T15:54:51Z",
- "finished_at": "2026-12-23T15:54:52Z",
+ "started_at": "2026-12-23T21:06:11Z",
+ "finished_at": "2026-12-23T21:06:12Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 1395,
- "duplicates": 487,
- "invalid": 5,
- "unique_candidates": 908,
+ "collected": 1439,
+ "duplicates": 510,
+ "invalid": 3,
+ "unique_candidates": 929,
  "by_protocol": {
-  "mtproto": 874,
-  "socks5": 34
+  "mtproto": 884,
+  "socks5": 45
  },
  "sources": [
   {
@@ -18,7 +18,7 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
    "status": "ok",
-   "collected": 181,
+   "collected": 153,
    "duplicates": 0,
    "invalid": 0
   },
@@ -27,7 +27,7 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
    "status": "ok",
-   "collected": 17,
+   "collected": 28,
    "duplicates": 0,
    "invalid": 0
   },
@@ -36,18 +36,18 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 390,
-   "duplicates": 48,
-   "invalid": 3
+   "collected": 418,
+   "duplicates": 43,
+   "invalid": 2
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 293,
-   "duplicates": 293,
-   "invalid": 2
+   "collected": 326,
+   "duplicates": 326,
+   "invalid": 1
   },
   {
    "name": "0xRadikal/Free-Telegram-Proxy top100",
@@ -55,7 +55,7 @@
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top100.txt",
    "status": "ok",
    "collected": 100,
-   "duplicates": 24,
+   "duplicates": 28,
    "invalid": 0
   },
   {
@@ -64,7 +64,7 @@
    "url": "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt",
    "status": "ok",
    "collected": 235,
-   "duplicates": 55,
+   "duplicates": 46,
    "invalid": 0
   },
   {
