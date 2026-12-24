@@ -59,10 +59,16 @@ async function pickItem(subsystem, protocol, mode, userId) {
   let item = null;
   if (mode === 'fastest' || mode === 'latest') {
     let query = db.select().from(table).where(where);
-    const tier = sql`case when ${table.source} = 'zakky8 tested-from-Iran' then 0 else 1 end`;
-    query = mode === 'fastest'
-      ? query.orderBy(asc(tier), asc(table.latencyMs))
-      : query.orderBy(asc(tier), desc(table.lastHealthyAt), desc(table.id));
+    if (subsystem === 'telegram') {
+      const tier = sql`case when source = 'zakky8 tested-from-Iran' then 0 else 1 end`;
+      query = mode === 'fastest'
+        ? query.orderBy(asc(tier), asc(table.latencyMs))
+        : query.orderBy(asc(tier), desc(table.lastHealthyAt), desc(table.id));
+    } else {
+      query = mode === 'fastest'
+        ? query.orderBy(asc(table.latencyMs))
+        : query.orderBy(desc(table.lastHealthyAt), desc(table.id));
+    }
     const rows = await query.limit(30).all();
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
