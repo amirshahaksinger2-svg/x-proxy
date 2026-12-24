@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T20:40:18Z",
+ "updated_at": "2026-12-24T20:55:40Z",
  "telegram": {
   "subsystem": "telegram",
   "started_at": "2026-12-24T20:38:49Z",
@@ -30,53 +30,53 @@
  },
  "vpn": {
   "subsystem": "vpn",
-  "started_at": "2026-12-24T15:26:06Z",
-  "finished_at": "2026-12-24T15:33:30Z",
+  "started_at": "2026-12-24T20:48:48Z",
+  "finished_at": "2026-12-24T20:55:40Z",
   "tested": 870,
-  "healthy_total": 4976,
-  "preserved_previous_healthy": 4666,
+  "healthy_total": 5229,
+  "preserved_previous_healthy": 4811,
   "by_protocol_healthy": {
-   "hysteria2": 36,
-   "shadowsocks": 1568,
-   "trojan": 54,
-   "vless": 1285,
-   "vmess": 2033
+   "hysteria2": 44,
+   "shadowsocks": 1620,
+   "trojan": 56,
+   "vless": 1368,
+   "vmess": 2141
   },
   "results": {
    "vless": {
     "tested": 250,
-    "success": 72,
-    "failed": 32,
-    "unknown": 146,
-    "avg_latency_ms": 517
+    "success": 126,
+    "failed": 26,
+    "unknown": 98,
+    "avg_latency_ms": 355
    },
    "vmess": {
     "tested": 150,
-    "success": 143,
+    "success": 138,
     "failed": 0,
-    "unknown": 7,
-    "avg_latency_ms": 288
+    "unknown": 12,
+    "avg_latency_ms": 270
    },
    "trojan": {
     "tested": 120,
-    "success": 19,
+    "success": 11,
     "failed": 1,
-    "unknown": 100,
-    "avg_latency_ms": 1837
+    "unknown": 108,
+    "avg_latency_ms": 357
    },
    "shadowsocks": {
     "tested": 150,
-    "success": 69,
+    "success": 131,
     "failed": 0,
-    "unknown": 81,
-    "avg_latency_ms": 622
+    "unknown": 19,
+    "avg_latency_ms": 127
    },
    "hysteria2": {
     "tested": 200,
-    "success": 7,
-    "failed": 13,
+    "success": 12,
+    "failed": 8,
     "unknown": 180,
-    "avg_latency_ms": 349
+    "avg_latency_ms": 565
    }
   }
  }
