@@ -1,15 +1,15 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-24T05:18:33Z",
- "finished_at": "2026-12-24T05:18:34Z",
- "sources_checked": 6,
- "sources_ok": 6,
- "collected": 1198,
- "duplicates": 433,
+ "started_at": "2026-12-24T05:24:41Z",
+ "finished_at": "2026-12-24T05:24:43Z",
+ "sources_checked": 8,
+ "sources_ok": 8,
+ "collected": 1542,
+ "duplicates": 587,
  "invalid": 9,
- "unique_candidates": 765,
+ "unique_candidates": 955,
  "by_protocol": {
-  "mtproto": 712,
+  "mtproto": 902,
   "socks5": 53
  },
  "sources": [
@@ -66,6 +66,24 @@
    "collected": 316,
    "duplicates": 316,
    "invalid": 1
+  },
+  {
+   "name": "ALIILAPRO/MTProtoProxy",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
+   "status": "ok",
+   "collected": 306,
+   "duplicates": 116,
+   "invalid": 0
+  },
+  {
+   "name": "SoliSpirit/mtproto verified",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
+   "status": "ok",
+   "collected": 38,
+   "duplicates": 38,
+   "invalid": 0
   }
  ]
 }
