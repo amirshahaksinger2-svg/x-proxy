@@ -58,18 +58,12 @@ async function pickItem(subsystem, protocol, mode, userId) {
   try { recent = (await kv.get(`recent:${subsystem}:${userId}`)) || []; } catch { recent = []; }
   let item = null;
   if (mode === 'fastest' || mode === 'latest') {
-    let query = db.select().from(table).where(where);
-    if (subsystem === 'telegram') {
-      const tier = sql`case when source = 'zakky8 tested-from-Iran' then 0 else 1 end`;
-      query = mode === 'fastest'
-        ? query.orderBy(asc(tier), asc(table.latencyMs))
-        : query.orderBy(asc(tier), desc(table.lastHealthyAt), desc(table.id));
-    } else {
-      query = mode === 'fastest'
-        ? query.orderBy(asc(table.latencyMs))
-        : query.orderBy(desc(table.lastHealthyAt), desc(table.id));
-    }
-    const rows = await query.limit(30).all();
+    let rows = await db.select().from(table).where(where).limit(200).all();
+    const tierOf = (r) => (subsystem === 'telegram' && r.source === 'zakky8 tested-from-Iran' ? 0 : 1);
+    rows.sort((a, b) => tierOf(a) - tierOf(b) || (mode === 'fastest'
+      ? (a.latencyMs ?? 1e9) - (b.latencyMs ?? 1e9)
+      : new Date(b.lastHealthyAt || 0) - new Date(a.lastHealthyAt || 0)));
+    rows = rows.slice(0, 30);
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
     const rows = subsystem === 'telegram'
