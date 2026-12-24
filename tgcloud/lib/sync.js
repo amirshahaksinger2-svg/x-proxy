@@ -1,7 +1,7 @@
 // همگام‌سازی ربات با مخزن گیت‌هاب: داده تست‌شده را می‌گیرد و در دیتابیس ذخیره می‌کند.
 // اگر گرفتن داده خطا بدهد، داده سالم قبلی دست‌نخورده می‌ماند.
 import { db, fetch } from 'sdk';
-import { eq, sql } from 'sdk/db';
+import { eq, ne, and, sql } from 'sdk/db';
 import { telegramProxies, vpnConfigs, settings, collectionLogs } from '../schema.js';
 import { CONFIG } from './config.js';
 
@@ -20,7 +20,7 @@ async function syncSubsystem({ name, table, file }) {
   const now = new Date();
   // مواردی که دیگر در لیست سالم نیستند، از حالت سالم خارج می‌شوند (حذف نمی‌شوند).
   await db.update(table).set({ status: 'unknown', updatedAt: now })
-    .where(eq(table.status, 'healthy')).run();
+    .where(and(eq(table.status, 'healthy'), ne(table.source, 'peweza-forward'))).run();
 
   for (let i = 0; i < items.length; i += 50) {
     const chunk = items.slice(i, i + 50).map((item) => ({

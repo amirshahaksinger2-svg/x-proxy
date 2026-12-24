@@ -1,4 +1,6 @@
-import { api, kv } from 'sdk';
+import { api, kv, db } from 'sdk';
+import { sql } from 'sdk/db';
+import { telegramProxies } from '../schema.js';
 import { CONFIG } from './config.js';
 
 export function transformText(text) {
@@ -52,6 +54,31 @@ export async function handleForward(message) {
   }
   const text = transformText(rawText);
   const buttons = richButtons || transformButtons(message.reply_markup);
+  // پروکسی‌های همین پیام فورواردی وارد مخزن ربات می‌شوند.
+  let added = 0;
+  try {
+    const urls = [];
+    for (const row of (buttons?.inline_keyboard || [])) {
+      for (const b of row) if (/t\.me\/(proxy|socks)\?/.test(b.url || '')) urls.push(b.url);
+    }
+    const now = new Date();
+    for (const url of urls) {
+      const m = /server=([^&]+)&port=(\d+)/.exec(url);
+      let h = 0;
+      for (let i = 0; i < url.length; i++) h = ((h << 5) - h + url.charCodeAt(i)) | 0;
+      await db.insert(telegramProxies).values({
+        protocol: url.includes('/socks?') ? 'socks5' : 'mtproto',
+        link: url, hash: 'fwd' + (h >>> 0).toString(16),
+        server: m ? decodeURIComponent(m[1]) : null,
+        port: m ? Number(m[2]) : null,
+        source: 'peweza-forward', status: 'healthy',
+        lastTestedAt: now, lastHealthyAt: now, updatedAt: now,
+      }).onConflictDoUpdate({ target: telegramProxies.hash, set: {
+        status: 'healthy', source: 'peweza-forward',
+        lastTestedAt: now, lastHealthyAt: now, updatedAt: now } }).run();
+      added++;
+    }
+  } catch (e) { console.error('forward pool failed', String(e?.message || e)); }
   const pending = { photo, text, buttons };
   await kv.set(`republish:${message.from.id}`, pending, { ttl: 3600 });
   const kb = { inline_keyboard: [
@@ -61,6 +88,10 @@ export async function handleForward(message) {
       { text: '❌ لغو', callback_data: 'admin:republish:no', style: 'danger' },
     ],
   ] };
+  if (added) {
+    await api.sendMessage({ chat_id: message.chat.id,
+      text: `✅ ${added} پروکسی این پیام به مخزن ربات اضافه شد.` });
+  }
   if (photo) {
     await api.sendPhoto({ chat_id: message.chat.id, photo, caption: text, reply_markup: kb });
   } else {

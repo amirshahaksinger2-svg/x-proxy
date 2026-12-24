@@ -46,7 +46,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
     conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 2 * 3600}`);
     // فقط منابع تست‌شده برای ایران/ضدسانسور؛ بقیه از ایران وصل نمی‌شوند.
     conditions.push(inArray(table.source,
-      ['iran-verified', 'zakky8 tested-from-Iran', 'zakky8 censorship-resistant']));
+      ['iran-verified', 'zakky8 tested-from-Iran', 'zakky8 censorship-resistant', 'peweza-forward']));
   }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
