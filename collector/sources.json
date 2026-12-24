@@ -6,6 +6,11 @@
    "url": "https://zakky8.github.io/mtproto-proxy-pro/proxies.json"
   },
   {
+   "name": "zakky8 censorship-resistant",
+   "protocol": "mtproto",
+   "url": "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt"
+  },
+  {
    "name": "kort0881/telegram-proxy-collector mtproto",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt"

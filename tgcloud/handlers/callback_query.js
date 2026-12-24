@@ -44,7 +44,8 @@ async function pickItem(subsystem, protocol, mode, userId) {
   if (subsystem === 'telegram') {
     conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 2 * 3600}`);
     // فقط منابع تست‌شده برای ایران/ضدسانسور؛ بقیه از ایران وصل نمی‌شوند.
-    conditions.push(eq(table.source, 'zakky8 tested-from-Iran'));
+    conditions.push(inArray(table.source,
+      ['zakky8 tested-from-Iran', 'zakky8 censorship-resistant']));
   }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
@@ -58,9 +59,10 @@ async function pickItem(subsystem, protocol, mode, userId) {
   let item = null;
   if (mode === 'fastest' || mode === 'latest') {
     let query = db.select().from(table).where(where);
+    const tier = sql`case when ${table.source} = 'zakky8 tested-from-Iran' then 0 else 1 end`;
     query = mode === 'fastest'
-      ? query.orderBy(asc(table.latencyMs))
-      : query.orderBy(desc(table.lastHealthyAt), desc(table.id));
+      ? query.orderBy(asc(tier), asc(table.latencyMs))
+      : query.orderBy(asc(tier), desc(table.lastHealthyAt), desc(table.id));
     const rows = await query.limit(30).all();
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
@@ -69,7 +71,11 @@ async function pickItem(subsystem, protocol, mode, userId) {
           .orderBy(desc(table.lastTestedAt), asc(table.latencyMs)).limit(100).all()
       : await db.select().from(table).where(where).limit(total).all();
     const fresh = rows.filter((r) => !recent.includes(r.id));
-    const pool = fresh.length ? fresh : rows;
+    let pool = fresh.length ? fresh : rows;
+    if (subsystem === 'telegram') {
+      const iran = pool.filter((r) => r.source === 'zakky8 tested-from-Iran');
+      if (iran.length) pool = iran;
+    }
     item = pool[Math.floor(Math.random() * pool.length)] || null;
   }
   if (item) {
