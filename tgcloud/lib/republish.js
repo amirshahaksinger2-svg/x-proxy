@@ -30,14 +30,28 @@ export function transformButtons(markup) {
 export async function handleForward(message) {
   const photo = Array.isArray(message.photo) && message.photo.length
     ? message.photo[message.photo.length - 1].file_id : null;
-  const rawText = message.caption || message.text || '';
-  const text = transformText(rawText);
-  if (!rawText) {
-    await api.sendMessage({ chat_id: message.chat.id,
-      text: '🔍 عیب‌یابی فوروارد: ' + Object.keys(message).join(', ') +
-        '\nentities: ' + JSON.stringify(message.rich_message || {}).slice(0, 1500) });
+  let rawText = message.caption || message.text || '';
+  let richButtons = null;
+  if (!rawText && message.rich_message?.blocks) {
+    const lines = [];
+    const rows = [];
+    const flat = (t) => Array.isArray(t)
+      ? t.map((x) => typeof x === 'string' ? x : (x.alternative_text || x.text || '')).join('')
+      : String(t || '');
+    for (const block of message.rich_message.blocks) {
+      if (block.type === 'buttons' && Array.isArray(block.buttons)) {
+        rows.push(block.buttons.map((b) => ({
+          text: b.text, url: b.url, ...(b.style ? { style: b.style } : {}),
+        })));
+      } else if (block.text) {
+        lines.push(flat(block.text));
+      }
+    }
+    rawText = lines.join('\n\n').replace(/Peweza/gi, 'X-Proxy');
+    if (rows.length) richButtons = { inline_keyboard: rows };
   }
-  const buttons = transformButtons(message.reply_markup);
+  const text = transformText(rawText);
+  const buttons = richButtons || transformButtons(message.reply_markup);
   const pending = { photo, text, buttons };
   await kv.set(`republish:${message.from.id}`, pending, { ttl: 3600 });
   const kb = { inline_keyboard: [
