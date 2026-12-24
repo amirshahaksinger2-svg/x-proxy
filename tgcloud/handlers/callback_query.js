@@ -41,12 +41,9 @@ function itemText(item, left) {
 async function pickItem(subsystem, protocol, mode, userId) {
   const table = TABLES[subsystem];
   const conditions = [eq(table.status, 'healthy')];
-  // فقط پروکسی تازه: تست حداکثر ۲ ساعت قدیمی؛ کهنه‌تر از آن معمولاً مرده است.
+  // پروکسی‌های ایران + قوی‌ترین/سریع‌ترین بقیه کشورها؛ تست حداکثر ۱۲ ساعت قدیمی.
   if (subsystem === 'telegram') {
-    conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 2 * 3600}`);
-    // فقط منابع تست‌شده برای ایران/ضدسانسور؛ بقیه از ایران وصل نمی‌شوند.
-    conditions.push(inArray(table.source,
-      ['iran-verified', 'zakky8 tested-from-Iran', 'zakky8 censorship-resistant', 'peweza-forward']));
+    conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 12 * 3600}`);
   }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
@@ -59,7 +56,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
   try { recent = (await kv.get(`recent:${subsystem}:${userId}`)) || []; } catch { recent = []; }
   let item = null;
   if (mode === 'fastest' || mode === 'latest') {
-    let rows = await db.select().from(table).where(where).limit(200).all();
+    let rows = await db.select().from(table).where(where).limit(1000).all();
     const tierOf = () => 0;
     rows.sort((a, b) => tierOf(a) - tierOf(b) || (mode === 'fastest'
       ? (a.latencyMs ?? 1e9) - (b.latencyMs ?? 1e9)
@@ -69,7 +66,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
   } else {
     const rows = subsystem === 'telegram'
       ? await db.select().from(table).where(where)
-          .orderBy(desc(table.lastTestedAt), asc(table.latencyMs)).limit(100).all()
+          .orderBy(asc(table.latencyMs)).limit(200).all()
       : await db.select().from(table).where(where).limit(total).all();
     const fresh = rows.filter((r) => !recent.includes(r.id));
     let pool = fresh.length ? fresh : rows;

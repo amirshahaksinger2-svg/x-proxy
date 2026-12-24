@@ -39,6 +39,21 @@
    "name": "SoliSpirit/mtproto verified",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt"
+  },
+  {
+   "name": "monosans/proxy-list socks5",
+   "protocol": "socks5",
+   "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt"
+  },
+  {
+   "name": "mmpx12/proxy-list socks5",
+   "protocol": "socks5",
+   "url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks5.txt"
+  },
+  {
+   "name": "TheSpeedX/PROXY-List socks5",
+   "protocol": "socks5",
+   "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt"
   }
  ],
  "vpn": [
