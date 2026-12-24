@@ -171,11 +171,22 @@ def main():
             report_sources.append(entry)
             continue
         ok_sources += 1
-        for line in text.splitlines():
+        if src["protocol"] == "mtproto-ir":
+            # فقط پروکسی‌هایی که از داخل ایران پاسخ داده‌اند (reachable_from: IR)
+            try:
+                rows = json.loads(text)
+                rows = rows if isinstance(rows, list) else rows.get("proxies", [])
+            except Exception:
+                rows = []
+            lines = [r.get("link", "") for r in rows
+                     if "IR" in (r.get("reachable_from") or [])]
+        else:
+            lines = text.splitlines()
+        for line in lines:
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
-            if src["protocol"] == "mtproto":
+            if src["protocol"] in ("mtproto", "mtproto-ir"):
                 item = parse_mtproto(line, src["name"])
             elif src["protocol"] == "mixed":
                 item = parse_mtproto(line, src["name"]) or parse_socks_link(line, src["name"])
