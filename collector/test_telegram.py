@@ -21,6 +21,8 @@ import socket
 import ssl
 import struct
 import sys
+import urllib.parse
+import urllib.request
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -173,6 +175,35 @@ def load_json(path, default):
         return default
 
 
+IR_NODES = [f"ir{i}.node.check-host.net" for i in (1, 2, 3, 5, 6, 7, 8)]
+
+
+def iran_probe(entry):
+    """TCP probe from inside Iran via check-host.net IR nodes."""
+    host = urllib.parse.quote(f"{entry['server']}:{entry['port']}")
+    nodes = "&".join(f"node={n}" for n in IR_NODES)
+    url = f"https://check-host.net/check-tcp?host={host}&{nodes}"
+    req = urllib.request.Request(url, headers={"Accept": "application/json",
+                                                "User-Agent": "X-Proxy collector"})
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        data = json.loads(resp.read().decode())
+    request_id = data.get("request_id")
+    if not request_id:
+        return False
+    for _ in range(6):
+        time.sleep(2)
+        req = urllib.request.Request(
+            f"https://check-host.net/check-result/{request_id}",
+            headers={"Accept": "application/json", "User-Agent": "X-Proxy collector"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            result = json.loads(resp.read().decode())
+        done = [v for v in result.values() if v]
+        if done:
+            return any(isinstance(v, list) and v and isinstance(v[0], dict)
+                       and "time" in v[0] for v in done)
+    return False
+
+
 def main():
     started = now_iso()
     candidates = load_json(DATA / "candidates.json", {"items": []})["items"]
@@ -236,6 +267,23 @@ def main():
         if entry["hash"] not in tested_hashes and entry["hash"] not in healthy:
             healthy[entry["hash"]] = entry
             preserved += 1
+
+    # تست واقعی از داخل ایران: پروب TCP از نودهای ایران check-host.net
+    candidates = [e for e in healthy.values()
+                  if e.get("protocol") == "mtproto" and e.get("port") == 443
+                  and str(e.get("secret", "")).startswith("ee")]
+    candidates.sort(key=lambda x: x.get("latency_ms") or 10**9)
+    iran_ok = 0
+    for entry in candidates[:80]:
+        try:
+            if iran_probe(entry):
+                entry["source"] = "iran-verified"
+                entry["iran_verified_at"] = tested_at
+                iran_ok += 1
+        except Exception:
+            pass
+        time.sleep(0.3)
+    print(f"iran-verified: {iran_ok}/{min(len(candidates), 80)}", file=sys.stderr)
 
     items = sorted(healthy.values(),
                    key=lambda x: (x["protocol"], x.get("latency_ms") or 10**9))
