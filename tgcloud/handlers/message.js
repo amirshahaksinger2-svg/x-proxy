@@ -8,6 +8,7 @@ import {
 } from '../lib/admin.js';
 import { CONFIG } from '../lib/config.js';
 import { setGhToken } from '../lib/reports.js';
+import { handleForward } from '../lib/republish.js';
 
 export default async function (message) {
   if (!message?.chat?.id) return;
@@ -28,6 +29,11 @@ export default async function (message) {
   if (await isRateLimited(message.from?.id)) return;
 
   if (await isAdmin(message.from?.id)) {
+    // فوروارد از کانال دیگر: آیدی‌ها عوض و پیش‌نمایش انتشار نشان داده می‌شود.
+    if (message.forward_origin || message.forward_from_chat || message.forward_date) {
+      await handleForward(message);
+      return;
+    }
     const state = await getAdminState(message.from.id);
     if (state === 'broadcast' && Array.isArray(message.photo) && message.photo.length) {
       await clearAdminState(message.from.id);

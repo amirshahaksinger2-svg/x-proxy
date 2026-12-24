@@ -1,0 +1,68 @@
+import { api, kv } from 'sdk';
+import { CONFIG } from './config.js';
+
+export function transformText(text) {
+  let t = String(text || '');
+  t = t.replace(/https?:\/\/t\.me\/(?!proxy\?|socks\?)[A-Za-z0-9_+\/]+/g,
+    'https://t.me/xentrapro');
+  t = t.replace(/@[A-Za-z0-9_]{4,}/g, '@xentrapro');
+  t = t.replace(/(@xentrapro\s*){2,}/g, '@xentrapro ');
+  if (!t.includes('@xconnectpro_bot')) {
+    t = t.trim() + '\n\n🤖 @xconnectpro_bot\n🔗 @xentrapro';
+  }
+  return t;
+}
+
+export function transformButtons(markup) {
+  const rows = markup?.inline_keyboard;
+  if (!Array.isArray(rows)) return null;
+  const out = rows.map((row) => row.map((b) => {
+    const url = b.url || '';
+    if (/t\.me\/(proxy|socks)\?/.test(url) || url.startsWith('tg://')) {
+      return { text: b.text, url, ...(b.style ? { style: b.style } : {}) };
+    }
+    return { text: b.text, url: 'https://t.me/xconnectpro_bot',
+             ...(b.style ? { style: b.style } : {}) };
+  }).filter((b) => b.text));
+  return out.length ? { inline_keyboard: out } : null;
+}
+
+export async function handleForward(message) {
+  const photo = Array.isArray(message.photo) && message.photo.length
+    ? message.photo[message.photo.length - 1].file_id : null;
+  const text = transformText(message.caption || message.text || '');
+  const buttons = transformButtons(message.reply_markup);
+  const pending = { photo, text, buttons };
+  await kv.set(`republish:${message.from.id}`, pending, { ttl: 3600 });
+  const kb = { inline_keyboard: [
+    ...(buttons ? buttons.inline_keyboard : []),
+    [
+      { text: '📢 انتشار در کانال', callback_data: 'admin:republish:yes', style: 'success' },
+      { text: '❌ لغو', callback_data: 'admin:republish:no', style: 'danger' },
+    ],
+  ] };
+  if (photo) {
+    await api.sendPhoto({ chat_id: message.chat.id, photo, caption: text, reply_markup: kb });
+  } else {
+    await api.sendMessage({ chat_id: message.chat.id, text, reply_markup: kb });
+  }
+}
+
+export async function publishPending(adminId) {
+  const pending = await kv.get(`republish:${adminId}`);
+  if (!pending) return false;
+  await kv.delete(`republish:${adminId}`);
+  const kb = pending.buttons || undefined;
+  if (pending.photo) {
+    await api.sendPhoto({ chat_id: CONFIG.requiredChannel, photo: pending.photo,
+      caption: pending.text, reply_markup: kb });
+  } else {
+    await api.sendMessage({ chat_id: CONFIG.requiredChannel, text: pending.text,
+      reply_markup: kb });
+  }
+  return true;
+}
+
+export async function cancelPending(adminId) {
+  await kv.delete(`republish:${adminId}`);
+}

@@ -7,6 +7,7 @@ import { isMember, joinPrompt } from '../lib/membership.js';
 import { syncAll } from '../lib/sync.js';
 import { loadApps, appsText, appsMenu, sendApp } from '../lib/apps.js';
 import { startReportTest, hasGhToken } from '../lib/reports.js';
+import { publishPending, cancelPending } from '../lib/republish.js';
 import {
   isAdmin, adminMenu, adminStatsText, subsystemReportText, historyText,
   setAdminState, logOperation, usersPage, setBlocked,
@@ -286,6 +287,12 @@ export default async function (callbackQuery) {
       await tasks.enqueue('syncData', {});
       await logOperation(callbackQuery.from.id, 'همگام‌سازی فوری');
       await send('🔄 همگام‌سازی شروع شد.', adminMenu());
+    } else if (action === 'republish:yes') {
+      const ok = await publishPending(callbackQuery.from.id);
+      await send(ok ? '📢 در کانال منتشر شد ✅' : '⚠️ چیزی برای انتشار نیست.', adminMenu());
+    } else if (action === 'republish:no') {
+      await cancelPending(callbackQuery.from.id);
+      await send('❌ انتشار لغو شد.', adminMenu());
     } else if (action === 'countries') {
       try {
         const res = await fetch('https://raw.githubusercontent.com/amirshahaksinger2-svg/x-proxy/main/data/telegram/tested.json');
