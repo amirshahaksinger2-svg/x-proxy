@@ -29,6 +29,16 @@
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt"
+  },
+  {
+   "name": "ALIILAPRO/MTProtoProxy",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt"
+  },
+  {
+   "name": "SoliSpirit/mtproto verified",
+   "protocol": "mtproto",
+   "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt"
   }
  ],
  "vpn": [
