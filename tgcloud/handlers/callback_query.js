@@ -293,7 +293,7 @@ export default async function (callbackQuery) {
     } else if (action === 'countries') {
       try {
         const res = await fetch('https://raw.githubusercontent.com/amirshahaksinger2-svg/x-proxy/main/data/telegram/tested.json');
-        const data = await res.json();
+        const data = JSON.parse(await res.text());
         const items = data.items || [];
         const counts = {};
         for (const it of items) {
@@ -305,7 +305,7 @@ export default async function (callbackQuery) {
         await send(`🌍 پروکسی‌ها به تفکیک کشور (مجموع ${items.length}):\n\n` +
           lines.join('\n'), adminMenu());
       } catch (e) {
-        await send('⚠️ خطا در خواندن لیست کشورها', adminMenu());
+        await send('⚠️ خطا در خواندن لیست کشورها: ' + String(e && e.message || e).replace(/[_*`\[\]]/g, ' ').slice(0, 200), adminMenu());
       }
     } else if (action === 'resetquota') {
       await send('🎟 سهمیه امروز همه کاربران تازه شود؟', {
