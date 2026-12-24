@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-24T17:57:16Z",
- "finished_at": "2026-12-24T17:57:16Z",
+ "started_at": "2026-12-24T20:38:48Z",
+ "finished_at": "2026-12-24T20:38:49Z",
  "sources_checked": 11,
  "sources_ok": 11,
- "collected": 3858,
- "duplicates": 964,
- "invalid": 5,
- "unique_candidates": 2894,
+ "collected": 3896,
+ "duplicates": 954,
+ "invalid": 14,
+ "unique_candidates": 2942,
  "by_protocol": {
-  "mtproto": 928,
-  "socks5": 1966
+  "mtproto": 948,
+  "socks5": 1994
  },
  "sources": [
   {
@@ -36,16 +36,16 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
    "status": "ok",
-   "collected": 163,
-   "duplicates": 20,
-   "invalid": 3
+   "collected": 158,
+   "duplicates": 19,
+   "invalid": 2
   },
   {
    "name": "kort0881/telegram-proxy-collector socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
    "status": "ok",
-   "collected": 41,
+   "collected": 23,
    "duplicates": 0,
    "invalid": 0
   },
@@ -54,18 +54,18 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 397,
-   "duplicates": 46,
-   "invalid": 1
+   "collected": 413,
+   "duplicates": 44,
+   "invalid": 6
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 296,
-   "duplicates": 296,
-   "invalid": 0
+   "collected": 309,
+   "duplicates": 309,
+   "invalid": 5
   },
   {
    "name": "ALIILAPRO/MTProtoProxy",
@@ -73,7 +73,7 @@
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
    "collected": 325,
-   "duplicates": 109,
+   "duplicates": 103,
    "invalid": 0
   },
   {
@@ -90,8 +90,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 343,
-   "duplicates": 7,
+   "collected": 266,
+   "duplicates": 3,
    "invalid": 0
   },
   {
@@ -108,8 +108,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
    "status": "ok",
-   "collected": 1672,
-   "duplicates": 379,
+   "collected": 1781,
+   "duplicates": 369,
    "invalid": 0
   }
  ]
