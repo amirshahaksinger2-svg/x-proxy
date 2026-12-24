@@ -45,6 +45,11 @@ async function pickItem(subsystem, protocol, mode, userId) {
   if (subsystem === 'telegram') {
     conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 12 * 3600}`);
   }
+  // فیلتر قوی کانفیگ: فقط سریع‌ترین‌ها (تأخیر حداکثر ۳۰۰ میلی‌ثانیه) و تازه.
+  if (subsystem === 'vpn') {
+    conditions.push(sql`${table.latencyMs} <= 300`);
+    conditions.push(sql`${table.lastTestedAt} > ${Math.floor(Date.now() / 1000) - 12 * 3600}`);
+  }
   if (protocol !== 'all') conditions.push(eq(table.protocol, protocol));
   else if (subsystem === 'telegram') conditions.push(inArray(table.protocol, ['mtproto', 'socks5']));
   else conditions.push(inArray(table.protocol, ['vless', 'vmess', 'trojan', 'shadowsocks']));
@@ -64,10 +69,8 @@ async function pickItem(subsystem, protocol, mode, userId) {
     rows = rows.slice(0, 30);
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
-    const rows = subsystem === 'telegram'
-      ? await db.select().from(table).where(where)
-          .orderBy(asc(table.latencyMs)).limit(200).all()
-      : await db.select().from(table).where(where).limit(total).all();
+    const rows = await db.select().from(table).where(where)
+      .orderBy(asc(table.latencyMs)).limit(subsystem === 'telegram' ? 200 : 100).all();
     const fresh = rows.filter((r) => !recent.includes(r.id));
     let pool = fresh.length ? fresh : rows;
     item = pool[Math.floor(Math.random() * pool.length)] || null;
