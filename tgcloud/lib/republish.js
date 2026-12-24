@@ -35,7 +35,7 @@ export async function handleForward(message) {
   if (!rawText) {
     await api.sendMessage({ chat_id: message.chat.id,
       text: '🔍 عیب‌یابی فوروارد: ' + Object.keys(message).join(', ') +
-        '\nentities: ' + JSON.stringify(message.entities || message.caption_entities || []).slice(0, 500) });
+        '\nentities: ' + JSON.stringify(message.rich_message || {}).slice(0, 1500) });
   }
   const buttons = transformButtons(message.reply_markup);
   const pending = { photo, text, buttons };
