@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-24T07:42:20Z",
- "finished_at": "2026-12-24T07:42:20Z",
+ "started_at": "2026-12-24T15:08:06Z",
+ "finished_at": "2026-12-24T15:08:07Z",
  "sources_checked": 8,
  "sources_ok": 8,
- "collected": 1542,
- "duplicates": 587,
- "invalid": 9,
- "unique_candidates": 955,
+ "collected": 1564,
+ "duplicates": 578,
+ "invalid": 4,
+ "unique_candidates": 986,
  "by_protocol": {
-  "mtproto": 902,
-  "socks5": 53
+  "mtproto": 928,
+  "socks5": 58
  },
  "sources": [
   {
@@ -36,16 +36,16 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
    "status": "ok",
-   "collected": 155,
-   "duplicates": 16,
-   "invalid": 6
+   "collected": 163,
+   "duplicates": 20,
+   "invalid": 3
   },
   {
    "name": "kort0881/telegram-proxy-collector socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
    "status": "ok",
-   "collected": 36,
+   "collected": 41,
    "duplicates": 0,
    "invalid": 0
   },
@@ -54,26 +54,26 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 417,
-   "duplicates": 62,
-   "invalid": 2
+   "collected": 397,
+   "duplicates": 46,
+   "invalid": 1
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 316,
-   "duplicates": 316,
-   "invalid": 1
+   "collected": 296,
+   "duplicates": 296,
+   "invalid": 0
   },
   {
    "name": "ALIILAPRO/MTProtoProxy",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
-   "collected": 306,
-   "duplicates": 116,
+   "collected": 325,
+   "duplicates": 109,
    "invalid": 0
   },
   {
@@ -81,8 +81,8 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
    "status": "ok",
-   "collected": 38,
-   "duplicates": 38,
+   "collected": 68,
+   "duplicates": 68,
    "invalid": 0
   }
  ]
