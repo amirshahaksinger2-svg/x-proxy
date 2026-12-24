@@ -30,7 +30,13 @@ export function transformButtons(markup) {
 export async function handleForward(message) {
   const photo = Array.isArray(message.photo) && message.photo.length
     ? message.photo[message.photo.length - 1].file_id : null;
-  const text = transformText(message.caption || message.text || '');
+  const rawText = message.caption || message.text || '';
+  const text = transformText(rawText);
+  if (!rawText) {
+    await api.sendMessage({ chat_id: message.chat.id,
+      text: '🔍 عیب‌یابی فوروارد: ' + Object.keys(message).join(', ') +
+        '\nentities: ' + JSON.stringify(message.entities || message.caption_entities || []).slice(0, 500) });
+  }
   const buttons = transformButtons(message.reply_markup);
   const pending = { photo, text, buttons };
   await kv.set(`republish:${message.from.id}`, pending, { ttl: 3600 });
