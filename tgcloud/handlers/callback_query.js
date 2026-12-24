@@ -1,4 +1,4 @@
-import { api, db, tasks, cache, kv } from 'sdk';
+import { api, db, tasks, cache, kv, fetch } from 'sdk';
 import { eq, and, asc, desc, inArray, sql } from 'sdk/db';
 import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
 import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '../lib/menu.js';
