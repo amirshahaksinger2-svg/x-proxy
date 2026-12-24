@@ -287,6 +287,29 @@ def main():
                 iran_ok += 1
     print(f"iran-verified: {iran_ok}/{len(candidates)}", file=sys.stderr)
 
+    # کشور هر پروکسی (برای لیست کشورها در پنل مدیریت)
+    try:
+        hosts = sorted({e.get("server", "") for e in healthy.values()
+                        if e.get("server") and not e.get("country")})
+        geo = {}
+        for i in range(0, len(hosts), 100):
+            batch = hosts[i:i + 100]
+            req = urllib.request.Request(
+                "http://ip-api.com/batch?fields=query,country,countryCode",
+                data=json.dumps(batch).encode(),
+                headers={"Content-Type": "application/json",
+                         "User-Agent": "X-Proxy collector"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                for row in json.loads(resp.read().decode()):
+                    if row.get("country"):
+                        geo[row["query"]] = f"{row['country']} ({row.get('countryCode','')})"
+            time.sleep(1)
+        for e in healthy.values():
+            if not e.get("country") and e.get("server") in geo:
+                e["country"] = geo[e["server"]]
+    except Exception as exc:
+        print(f"geo failed: {exc}", file=sys.stderr)
+
     items = sorted(healthy.values(),
                    key=lambda x: (x["protocol"], x.get("latency_ms") or 10**9))
     by_protocol = {}

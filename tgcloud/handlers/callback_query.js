@@ -290,6 +290,23 @@ export default async function (callbackQuery) {
       await tasks.enqueue('syncData', {});
       await logOperation(callbackQuery.from.id, 'همگام‌سازی فوری');
       await send('🔄 همگام‌سازی شروع شد.', adminMenu());
+    } else if (action === 'countries') {
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/amirshahaksinger2-svg/x-proxy/main/data/telegram/tested.json');
+        const data = await res.json();
+        const items = data.items || [];
+        const counts = {};
+        for (const it of items) {
+          const c = it.country || 'نامشخص';
+          counts[c] = (counts[c] || 0) + 1;
+        }
+        const lines = Object.entries(counts).sort((a, b) => b[1] - a[1])
+          .map(([c, n]) => `${c}: ${n}`);
+        await send(`🌍 پروکسی‌ها به تفکیک کشور (مجموع ${items.length}):\n\n` +
+          lines.join('\n'), adminMenu());
+      } catch (e) {
+        await send('⚠️ خطا در خواندن لیست کشورها', adminMenu());
+      }
     } else if (action === 'resetquota') {
       await send('🎟 سهمیه امروز همه کاربران تازه شود؟', {
         inline_keyboard: [[

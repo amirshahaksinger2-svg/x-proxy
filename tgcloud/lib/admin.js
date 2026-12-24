@@ -33,6 +33,7 @@ export function adminMenu() {
       ],
       [{ text: '🔑 توکن تست گزارش خرابی', callback_data: 'admin:ghtoken', style: 'primary' }],
       [{ text: '🎟 ریست سهمیه همه کاربران', callback_data: 'admin:resetquota', style: 'success' }],
+      [{ text: '🌍 لیست کشور پروکسی‌ها', callback_data: 'admin:countries', style: 'primary' }],
       [{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
     ],
   };
