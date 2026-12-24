@@ -274,16 +274,18 @@ def main():
                   and str(e.get("secret", "")).startswith("ee")]
     candidates.sort(key=lambda x: x.get("latency_ms") or 10**9)
     iran_ok = 0
-    for entry in candidates[:80]:
+    def probe_one(entry):
         try:
-            if iran_probe(entry):
+            return entry if iran_probe(entry) else None
+        except Exception:
+            return None
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for entry in pool.map(probe_one, candidates):
+            if entry:
                 entry["source"] = "iran-verified"
                 entry["iran_verified_at"] = tested_at
                 iran_ok += 1
-        except Exception:
-            pass
-        time.sleep(0.3)
-    print(f"iran-verified: {iran_ok}/{min(len(candidates), 80)}", file=sys.stderr)
+    print(f"iran-verified: {iran_ok}/{len(candidates)}", file=sys.stderr)
 
     items = sorted(healthy.values(),
                    key=lambda x: (x["protocol"], x.get("latency_ms") or 10**9))
