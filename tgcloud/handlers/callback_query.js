@@ -59,7 +59,7 @@ async function pickItem(subsystem, protocol, mode, userId) {
   let item = null;
   if (mode === 'fastest' || mode === 'latest') {
     let rows = await db.select().from(table).where(where).limit(200).all();
-    const tierOf = (r) => (subsystem === 'telegram' && r.source === 'iran-verified' ? 0 : r.source === 'zakky8 tested-from-Iran' ? 1 : 2);
+    const tierOf = () => 0;
     rows.sort((a, b) => tierOf(a) - tierOf(b) || (mode === 'fastest'
       ? (a.latencyMs ?? 1e9) - (b.latencyMs ?? 1e9)
       : new Date(b.lastHealthyAt || 0) - new Date(a.lastHealthyAt || 0)));
@@ -72,10 +72,6 @@ async function pickItem(subsystem, protocol, mode, userId) {
       : await db.select().from(table).where(where).limit(total).all();
     const fresh = rows.filter((r) => !recent.includes(r.id));
     let pool = fresh.length ? fresh : rows;
-    if (subsystem === 'telegram') {
-      const iran = pool.filter((r) => r.source === 'iran-verified' || r.source === 'zakky8 tested-from-Iran');
-      if (iran.length) pool = iran;
-    }
     item = pool[Math.floor(Math.random() * pool.length)] || null;
   }
   if (item) {
