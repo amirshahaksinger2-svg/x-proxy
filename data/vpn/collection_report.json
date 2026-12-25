@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-25T00:55:59Z",
- "finished_at": "2026-12-25T00:56:00Z",
+ "started_at": "2026-12-25T07:34:15Z",
+ "finished_at": "2026-12-25T07:34:16Z",
  "sources_checked": 7,
- "sources_ok": 4,
- "collected": 11128,
- "duplicates": 3026,
- "invalid": 889,
- "unique_candidates": 8102,
+ "sources_ok": 7,
+ "collected": 11947,
+ "duplicates": 2977,
+ "invalid": 2314,
+ "unique_candidates": 8970,
  "by_protocol": {
-  "hysteria2": 6,
-  "shadowsocks": 1941,
-  "trojan": 8,
-  "vless": 4120,
-  "vmess": 2027
+  "hysteria2": 663,
+  "shadowsocks": 1903,
+  "trojan": 190,
+  "vless": 4167,
+  "vmess": 2047
  },
  "sources": [
   {
@@ -21,66 +21,63 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3963,
+   "collected": 3952,
    "duplicates": 0,
-   "invalid": 31
+   "invalid": 41
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 3868,
-   "duplicates": 1316,
-   "invalid": 819
+   "collected": 3883,
+   "duplicates": 1298,
+   "invalid": 790
   },
   {
    "name": "barry-far vmess",
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 883,
+   "collected": 881,
    "duplicates": 12,
-   "invalid": 15
+   "invalid": 16
   },
   {
    "name": "barry-far trojan",
    "protocol": "trojan",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
-   "status": "error",
-   "collected": 0,
-   "duplicates": 0,
-   "invalid": 0,
-   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+   "status": "ok",
+   "collected": 242,
+   "duplicates": 58,
+   "invalid": 37
   },
   {
    "name": "barry-far shadowsocks",
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2414,
-   "duplicates": 1698,
-   "invalid": 24
+   "collected": 2312,
+   "duplicates": 1592,
+   "invalid": 17
   },
   {
    "name": "MatinGhanbari hysteria2",
    "protocol": "hysteria2",
    "url": "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/hysteria2.txt",
-   "status": "error",
-   "collected": 0,
-   "duplicates": 0,
-   "invalid": 0,
-   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+   "status": "ok",
+   "collected": 25,
+   "duplicates": 8,
+   "invalid": 163
   },
   {
    "name": "morpheusadam hysteria2 bundle",
    "protocol": "hysteria2",
    "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt",
-   "status": "error",
-   "collected": 0,
-   "duplicates": 0,
-   "invalid": 0,
-   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+   "status": "ok",
+   "collected": 652,
+   "duplicates": 9,
+   "invalid": 1250
   }
  ]
 }
