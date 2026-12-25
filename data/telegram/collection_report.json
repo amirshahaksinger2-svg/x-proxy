@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-25T20:15:53Z",
- "finished_at": "2026-12-25T20:15:54Z",
+ "started_at": "2026-12-25T23:11:58Z",
+ "finished_at": "2026-12-25T23:12:00Z",
  "sources_checked": 12,
  "sources_ok": 12,
- "collected": 3930,
- "duplicates": 998,
+ "collected": 3781,
+ "duplicates": 944,
  "invalid": 14,
- "unique_candidates": 2932,
+ "unique_candidates": 2837,
  "by_protocol": {
-  "mtproto": 951,
-  "socks5": 1981
+  "mtproto": 933,
+  "socks5": 1904
  },
  "sources": [
   {
@@ -37,7 +37,7 @@
    "url": "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt",
    "status": "ok",
    "collected": 235,
-   "duplicates": 43,
+   "duplicates": 44,
    "invalid": 0
   },
   {
@@ -64,7 +64,7 @@
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
    "collected": 371,
-   "duplicates": 59,
+   "duplicates": 58,
    "invalid": 1
   },
   {
@@ -81,8 +81,8 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
-   "collected": 350,
-   "duplicates": 101,
+   "collected": 326,
+   "duplicates": 95,
    "invalid": 0
   },
   {
@@ -90,8 +90,8 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
    "status": "ok",
-   "collected": 80,
-   "duplicates": 80,
+   "collected": 76,
+   "duplicates": 76,
    "invalid": 0
   },
   {
@@ -99,8 +99,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 377,
-   "duplicates": 11,
+   "collected": 256,
+   "duplicates": 8,
    "invalid": 0
   },
   {
@@ -118,7 +118,7 @@
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
    "status": "ok",
    "collected": 1719,
-   "duplicates": 437,
+   "duplicates": 396,
    "invalid": 0
   }
  ]
