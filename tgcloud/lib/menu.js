@@ -7,14 +7,22 @@ export const PROTOCOL_LABELS = {
 
 export function mainMenu(isAdminUser = false) {
   const rows = [
-      [{ text: '🇮🇷 پروکسی ایران', callback_data: 'get:telegram:all:random', style: 'success' }],
-      [{ text: '🇮🇷 کانفیگ ایران', callback_data: 'get:vpn:all:random', style: 'success' }],
-      [{ text: '📡 پروکسی تلگرام', callback_data: 'menu:telegram', style: 'primary' }],
-      [{ text: '🌐 کانفیگ VPN', callback_data: 'menu:vpn', style: 'primary' }],
-      [{ text: '⭐ پروکسی‌های من', callback_data: 'menu:favorites', style: 'primary' }],
-      [{ text: '📥 دانلود برنامه‌ها', callback_data: 'menu:apps', style: 'success' }],
-      [{ text: '🔄 بروزرسانی منابع', callback_data: 'menu:refresh', style: 'success' }],
-      [{ text: '🎁 دعوت دوستان', callback_data: 'menu:referral', style: 'success' }],
+      [
+        { text: '🇮🇷 پروکسی ایران', callback_data: 'get:telegram:all:random', style: 'success' },
+        { text: '🇮🇷 کانفیگ ایران', callback_data: 'get:vpn:all:random', style: 'success' },
+      ],
+      [
+        { text: '📡 پروکسی تلگرام', callback_data: 'menu:telegram', style: 'primary' },
+        { text: '🌐 کانفیگ VPN', callback_data: 'menu:vpn', style: 'primary' },
+      ],
+      [
+        { text: '⭐ پروکسی‌های من', callback_data: 'menu:favorites', style: 'primary' },
+        { text: '📥 دانلود برنامه‌ها', callback_data: 'menu:apps', style: 'success' },
+      ],
+      [
+        { text: '🔄 بروزرسانی منابع', callback_data: 'menu:refresh', style: 'success' },
+        { text: '🎁 دعوت دوستان', callback_data: 'menu:referral', style: 'success' },
+      ],
       [
         { text: '📊 وضعیت زنده', callback_data: 'menu:status' },
         { text: '📖 راهنما', callback_data: 'menu:help' },
