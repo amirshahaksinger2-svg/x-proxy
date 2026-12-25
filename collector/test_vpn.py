@@ -365,6 +365,18 @@ def main():
                 entry["source"] = "iran-verified"
                 entry["iran_verified_at"] = tested_at
                 iran_ok += 1
+    # محافظ: پروب ناموفق نباید مخزن ایران‌تأییدشده کانفیگ‌ها را صفر کند.
+    if iran_ok == 0:
+        restored = 0
+        for entry in previous:
+            if entry.get("source") == "iran-verified" and entry["hash"] in healthy:
+                healthy[entry["hash"]]["source"] = "iran-verified"
+                if entry.get("iran_verified_at"):
+                    healthy[entry["hash"]]["iran_verified_at"] = entry["iran_verified_at"]
+                restored += 1
+        print(f"vpn iran probe returned 0; restored previous tags: {restored}",
+              file=sys.stderr)
+        iran_ok = restored
     print(f"vpn iran-verified: {iran_ok}/{len(probe_pool)}", file=sys.stderr)
 
     items = sorted(healthy.values(),

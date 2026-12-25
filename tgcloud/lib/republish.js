@@ -53,7 +53,20 @@ export async function handleForward(message) {
     if (rows.length) richButtons = { inline_keyboard: rows };
   }
   const text = transformText(rawText);
-  const buttons = richButtons || transformButtons(message.reply_markup);
+  let buttons = richButtons || transformButtons(message.reply_markup);
+  // لینک‌های متنی پروکسی (مثل «پروکسی | پروکسی») دکمه اتصال می‌شوند.
+  const ents = message.entities || message.caption_entities || [];
+  const proxyUrls = ents.filter((e) => e.type === 'text_link' && e.url
+    && /t\.me\/(proxy|socks)\?/.test(e.url)).map((e) => e.url);
+  if (proxyUrls.length && !buttons) {
+    const rows = [];
+    for (let i = 0; i < proxyUrls.length; i += 2) {
+      rows.push(proxyUrls.slice(i, i + 2).map((url) => ({
+        text: '🔌 اتصال پروکسی', url, style: 'success',
+      })));
+    }
+    buttons = { inline_keyboard: rows };
+  }
   // پروکسی‌های همین پیام فورواردی وارد مخزن ربات می‌شوند.
   let added = 0;
   try {

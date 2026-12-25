@@ -284,6 +284,20 @@ def main():
                 entry["source"] = "iran-verified"
                 entry["iran_verified_at"] = tested_at
                 iran_ok += 1
+    # محافظ: اگر پروب ایران در این نوبت کاملاً ناموفق بود (مثلاً محدودیت
+    # check-host)، برچسب ایران‌تأییدشده قبلیِ مواردی که هنوز سالم‌اند پاک نشود؛
+    # وگرنه مخزن ایران‌تأییدشده یک‌باره صفر می‌شود و تحویل به ضدسانسور برمی‌گردد.
+    if iran_ok == 0:
+        restored = 0
+        for entry in previous:
+            if entry.get("source") == "iran-verified" and entry["hash"] in healthy:
+                healthy[entry["hash"]]["source"] = "iran-verified"
+                if entry.get("iran_verified_at"):
+                    healthy[entry["hash"]]["iran_verified_at"] = entry["iran_verified_at"]
+                restored += 1
+        print(f"iran probe returned 0; restored previous iran-verified tags: {restored}",
+              file=sys.stderr)
+        iran_ok = restored
     print(f"iran-verified: {iran_ok}/{len(candidates)}", file=sys.stderr)
 
     # کشور هر پروکسی (برای لیست کشورها در پنل مدیریت)
