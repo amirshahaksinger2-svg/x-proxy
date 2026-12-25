@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-25T15:25:01Z",
- "finished_at": "2026-12-25T15:25:01Z",
+ "started_at": "2026-12-25T20:36:24Z",
+ "finished_at": "2026-12-25T20:36:25Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 11865,
- "duplicates": 2896,
- "invalid": 2274,
- "unique_candidates": 8969,
+ "collected": 11604,
+ "duplicates": 2960,
+ "invalid": 2861,
+ "unique_candidates": 8644,
  "by_protocol": {
-  "hysteria2": 663,
-  "shadowsocks": 1991,
-  "trojan": 187,
-  "vless": 4058,
-  "vmess": 2070
+  "hysteria2": 711,
+  "shadowsocks": 1875,
+  "trojan": 184,
+  "vless": 3957,
+  "vmess": 1917
  },
  "sources": [
   {
@@ -21,17 +21,17 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 3849,
+   "collected": 3322,
    "duplicates": 0,
-   "invalid": 37
+   "invalid": 23
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 3831,
-   "duplicates": 1209,
+   "collected": 3826,
+   "duplicates": 1173,
    "invalid": 757
   },
   {
@@ -39,7 +39,7 @@
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 908,
+   "collected": 904,
    "duplicates": 11,
    "invalid": 16
   },
@@ -57,8 +57,8 @@
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2357,
-   "duplicates": 1597,
+   "collected": 2365,
+   "duplicates": 1479,
    "invalid": 19
   },
   {
@@ -75,9 +75,9 @@
    "protocol": "hysteria2",
    "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt",
    "status": "ok",
-   "collected": 652,
-   "duplicates": 9,
-   "invalid": 1247
+   "collected": 919,
+   "duplicates": 227,
+   "invalid": 1848
   }
  ]
 }
