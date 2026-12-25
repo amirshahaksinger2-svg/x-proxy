@@ -317,6 +317,56 @@ def main():
             healthy[entry["hash"]] = entry
             preserved += 1
 
+    # پروب از داخل ایران برای سریع‌ترین کانفیگ‌ها
+    IR_NODES = ["ir1.node.check-host.net", "ir2.node.check-host.net",
+                "ir3.node.check-host.net", "ir5.node.check-host.net",
+                "ir6.node.check-host.net", "ir7.node.check-host.net",
+                "ir8.node.check-host.net"]
+    def iran_probe(entry):
+        host = urllib.parse.quote(f"{entry['server']}:{entry['port']}")
+        nodes = "&".join(f"node={n}" for n in IR_NODES)
+        req = urllib.request.Request(
+            f"https://check-host.net/check-tcp?host={host}&{nodes}",
+            headers={"Accept": "application/json",
+                     "User-Agent": "X-Proxy collector"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            request_id = json.loads(resp.read().decode()).get("request_id")
+        if not request_id:
+            return False
+        for _ in range(5):
+            time.sleep(1.5)
+            req = urllib.request.Request(
+                f"https://check-host.net/check-result/{request_id}",
+                headers={"Accept": "application/json",
+                         "User-Agent": "X-Proxy collector"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                result = json.loads(resp.read().decode())
+            done = [v for v in result.values() if v]
+            if done:
+                return any(isinstance(v, list) and v
+                           and isinstance(v[0], dict) and "time" in v[0]
+                           for v in done)
+        return False
+    probe_pool = sorted(
+        [e for e in healthy.values()
+         if e.get("server") and e.get("port")
+         and (e.get("latency_ms") or 10**9) <= 500
+         and e.get("protocol") != "hysteria2"],
+        key=lambda x: x.get("latency_ms") or 10**9)[:1200]
+    def probe_one(entry):
+        try:
+            return entry if iran_probe(entry) else None
+        except Exception:
+            return None
+    iran_ok = 0
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        for entry in pool.map(probe_one, probe_pool):
+            if entry:
+                entry["source"] = "iran-verified"
+                entry["iran_verified_at"] = tested_at
+                iran_ok += 1
+    print(f"vpn iran-verified: {iran_ok}/{len(probe_pool)}", file=sys.stderr)
+
     items = sorted(healthy.values(),
                    key=lambda x: (x["protocol"], x.get("latency_ms") or 10**9))
     by_protocol = {}

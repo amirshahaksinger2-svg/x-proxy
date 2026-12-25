@@ -72,7 +72,11 @@ async function pickItem(subsystem, protocol, mode, userId) {
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
     let rows = await db.select().from(table).where(where)
-      .orderBy(asc(table.latencyMs)).limit(subsystem === 'telegram' ? 1000 : 100).all();
+      .orderBy(asc(table.latencyMs)).limit(1000).all();
+    if (subsystem === 'vpn') {
+      const iran = rows.filter((r) => r.source === 'iran-verified');
+      if (iran.length >= 20) rows = iran;
+    }
     if (subsystem === 'telegram') {
       // اول پروکسی‌های تأییدشده از داخل ایران؛ اگر کم بودند ضدسانسور هم اضافه می‌شود.
       const iran = rows.filter((r) => r.source === 'iran-verified');
