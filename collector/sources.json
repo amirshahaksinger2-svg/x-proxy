@@ -1,6 +1,11 @@
 {
  "telegram": [
   {
+   "name": "ProxyMTProto channel",
+   "protocol": "mtproto-channel",
+   "url": "https://t.me/s/ProxyMTProto"
+  },
+  {
    "name": "zakky8 tested-from-Iran",
    "protocol": "mtproto-ir",
    "url": "https://zakky8.github.io/mtproto-proxy-pro/proxies.json"

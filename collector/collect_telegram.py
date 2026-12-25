@@ -180,13 +180,18 @@ def main():
                 rows = []
             lines = [r.get("link", "") for r in rows
                      if "IR" in (r.get("reachable_from") or [])]
+        elif src["protocol"] == "mtproto-channel":
+            import html as _html
+            found = re.findall(r"https://t\.me/proxy\?server=[^\"\s<]+",
+                               _html.unescape(text))
+            lines = [f.replace("&amp;", "&") for f in found]
         else:
             lines = text.splitlines()
         for line in lines:
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
-            if src["protocol"] in ("mtproto", "mtproto-ir"):
+            if src["protocol"] in ("mtproto", "mtproto-ir", "mtproto-channel"):
                 item = parse_mtproto(line, src["name"])
             elif src["protocol"] == "mixed":
                 item = parse_mtproto(line, src["name"]) or parse_socks_link(line, src["name"])

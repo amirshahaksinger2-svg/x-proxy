@@ -190,8 +190,8 @@ def iran_probe(entry):
     request_id = data.get("request_id")
     if not request_id:
         return False
-    for _ in range(6):
-        time.sleep(2)
+    for _ in range(5):
+        time.sleep(1.5)
         req = urllib.request.Request(
             f"https://check-host.net/check-result/{request_id}",
             headers={"Accept": "application/json", "User-Agent": "X-Proxy collector"})
@@ -270,8 +270,7 @@ def main():
 
     # تست واقعی از داخل ایران: پروب TCP از نودهای ایران check-host.net
     candidates = [e for e in healthy.values()
-                  if e.get("protocol") == "mtproto" and e.get("port") == 443
-                  and str(e.get("secret", "")).startswith("ee")]
+                  if e.get("protocol") in ("mtproto", "socks5")]
     candidates.sort(key=lambda x: x.get("latency_ms") or 10**9)
     iran_ok = 0
     def probe_one(entry):
@@ -279,7 +278,7 @@ def main():
             return entry if iran_probe(entry) else None
         except Exception:
             return None
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         for entry in pool.map(probe_one, candidates):
             if entry:
                 entry["source"] = "iran-verified"
