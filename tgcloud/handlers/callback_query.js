@@ -62,15 +62,26 @@ async function pickItem(subsystem, protocol, mode, userId) {
   let item = null;
   if (mode === 'fastest' || mode === 'latest') {
     let rows = await db.select().from(table).where(where).limit(1000).all();
-    const tierOf = () => 0;
+    const tierOf = (r) => (r.source === 'iran-verified' ? 0
+      : r.source === 'zakky8 tested-from-Iran' || r.source === 'peweza-forward' ? 1
+      : r.source === 'zakky8 censorship-resistant' ? 2 : 3);
     rows.sort((a, b) => tierOf(a) - tierOf(b) || (mode === 'fastest'
       ? (a.latencyMs ?? 1e9) - (b.latencyMs ?? 1e9)
       : new Date(b.lastHealthyAt || 0) - new Date(a.lastHealthyAt || 0)));
     rows = rows.slice(0, 30);
     item = rows.find((r) => !recent.includes(r.id)) || rows[0] || null;
   } else {
-    const rows = await db.select().from(table).where(where)
-      .orderBy(asc(table.latencyMs)).limit(subsystem === 'telegram' ? 200 : 100).all();
+    let rows = await db.select().from(table).where(where)
+      .orderBy(asc(table.latencyMs)).limit(subsystem === 'telegram' ? 1000 : 100).all();
+    if (subsystem === 'telegram') {
+      // اول پروکسی‌های تأییدشده از داخل ایران؛ اگر کم بودند ضدسانسور هم اضافه می‌شود.
+      const iran = rows.filter((r) => r.source === 'iran-verified');
+      const anti = rows.filter((r) => r.source === 'zakky8 censorship-resistant'
+        || r.source === 'zakky8 tested-from-Iran' || r.source === 'peweza-forward');
+      rows = iran.length >= 20 ? iran : [...iran, ...anti];
+      if (!rows.length) rows = await db.select().from(table).where(where)
+        .orderBy(asc(table.latencyMs)).limit(200).all();
+    }
     const fresh = rows.filter((r) => !recent.includes(r.id));
     let pool = fresh.length ? fresh : rows;
     item = pool[Math.floor(Math.random() * pool.length)] || null;
