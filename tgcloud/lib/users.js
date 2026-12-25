@@ -30,7 +30,7 @@ export async function isRateLimited(userId) {
   }
 }
 
-// سهمیه روزانه: پروکسی تلگرام ۱۰، کانفیگ VPN ‏۳ — برای همه، از جمله مدیر اصلی.
+// سهمیه روزانه: پروکسی تلگرام ۱۰، کانفیگ VPN ‏۳ — مالک نامحدود است.
 import { kv } from 'sdk';
 import { CONFIG } from './config.js';
 
@@ -70,6 +70,7 @@ export async function bonusTotal(subsystem, userId) {
 }
 
 export async function quotaLeft(subsystem, userId) {
+  if (userId === CONFIG.mainAdminId) return Infinity;
   const used = (await kv.get(await todayKey(subsystem, userId))) || 0;
   const dailyLeft = Math.max(0, DAILY_QUOTA[subsystem] - used);
   const bonusUsed = (await kv.get(`bonusused:${subsystem}:${userId}:${await quotaEpoch()}`)) || 0;
@@ -78,6 +79,7 @@ export async function quotaLeft(subsystem, userId) {
 }
 
 export async function useQuota(subsystem, userId) {
+  if (userId === CONFIG.mainAdminId) return;
   const key = await todayKey(subsystem, userId);
   const used = (await kv.get(key)) || 0;
   if (used < DAILY_QUOTA[subsystem]) {
