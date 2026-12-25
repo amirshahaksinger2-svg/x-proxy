@@ -4,6 +4,7 @@ import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
 import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS, connectUrl } from '../lib/menu.js';
 import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount, resetAllQuotas } from '../lib/users.js';
 import { isMember, joinPrompt } from '../lib/membership.js';
+import { CONFIG } from '../lib/config.js';
 import { syncAll } from '../lib/sync.js';
 import { loadApps, appsText, appsMenu, sendApp } from '../lib/apps.js';
 import { startReportTest, hasGhToken } from '../lib/reports.js';
