@@ -311,6 +311,15 @@ export default async function (callbackQuery) {
     try { list = (await kv.get(`favorites:${callbackQuery.from.id}`)) || []; } catch { list = []; }
     const f = list[Number(data.split(':')[1])];
     await send(f ? 'برای کپی روی لینک بزن:\n`' + f.link + '`' : 'پیدا نشد.', backMenu());
+  } else if (data === 'menu:support') {
+    try { await kv.set(`support:${callbackQuery.from.id}`, 1, { ttl: 3600 }); } catch { /* ادامه */ }
+    await send('🆘 پیامت را همین‌جا بنویس و بفرست؛ به مالک ربات می‌رسد و جوابش همین‌جا برایت می‌آید.', backMenu());
+  } else if (data.startsWith('support:reply:')) {
+    if (callbackQuery.from?.id === CONFIG.mainAdminId) {
+      const target = data.split(':')[2];
+      await setAdminState(callbackQuery.from.id, `reply:${target}`);
+      await send(`✍️ پاسخ به کاربر ${target} را بنویس و بفرست:`, backMenu());
+    }
   } else if (data === 'menu:status') {
     await send(await statusText(), backMenu());
   } else if (data === 'menu:help') {

@@ -1,4 +1,4 @@
-import { api, db, tasks } from 'sdk';
+import { api, db, tasks, kv } from 'sdk';
 import { eq } from 'sdk/db';
 import { mainMenu } from '../lib/menu.js';
 import { registerUser, isRateLimited, registerReferral } from '../lib/users.js';
@@ -67,11 +67,41 @@ export default async function (message) {
       await api.sendMessage({ chat_id: message.chat.id, text: state === 'ban' ? '🚫 کاربر مسدود شد.' : '✅ مسدودی کاربر رفع شد.', reply_markup: adminMenu() });
       return;
     }
+    if (state && state.startsWith('reply:') && text && !text.startsWith('/')) {
+      await clearAdminState(message.from.id);
+      const target = Number(state.split(':')[1]);
+      try {
+        await api.sendMessage({ chat_id: target, text: `🆘 پاسخ پشتیبانی X-Proxy:\n\n${text}` });
+        await api.sendMessage({ chat_id: message.chat.id, text: '✅ پاسخ ارسال شد.', reply_markup: adminMenu() });
+      } catch {
+        await api.sendMessage({ chat_id: message.chat.id, text: '❌ ارسال پاسخ ممکن نشد؛ شاید کاربر ربات را مسدود کرده باشد.', reply_markup: adminMenu() });
+      }
+      return;
+    }
     if (text === '/admin') {
       await api.sendMessage({ chat_id: message.chat.id, text: '🛠 پنل مدیریت X-Proxy', reply_markup: adminMenu() });
       return;
     }
   }
+
+  // پیام پشتیبانی کاربر به مالک
+  try {
+    if (text && !text.startsWith('/') && message.from?.id !== CONFIG.mainAdminId
+        && (await kv.get(`support:${message.from.id}`))) {
+      await kv.delete(`support:${message.from.id}`);
+      const u = message.from;
+      const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || '—';
+      await api.sendMessage({
+        chat_id: CONFIG.mainAdminId,
+        text: `🆘 پیام پشتیبانی جدید\n\n👤 نام: ${name}\n🔖 نام کاربری: ${u.username ? '@' + u.username : 'ندارد'}\n🆔 آیدی عددی: ${u.id}\n\n💬 پیام:\n${text}`,
+        reply_markup: { inline_keyboard: [[
+          { text: '✍️ پاسخ دادن', callback_data: `support:reply:${u.id}`, style: 'success' },
+        ]] },
+      });
+      await api.sendMessage({ chat_id: message.chat.id, text: '✅ پیامت به پشتیبانی رسید؛ جوابش همین‌جا برایت ارسال می‌شود.', reply_markup: mainMenu(false) });
+      return;
+    }
+  } catch { /* پشتیبانی نباید ربات را متوقف کند */ }
 
   if (text === '/sync' && message.from?.id === CONFIG.mainAdminId) {
     await tasks.enqueue('syncData', {});

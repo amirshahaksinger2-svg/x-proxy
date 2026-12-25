@@ -24,6 +24,7 @@ export function mainMenu(isAdminUser = false) {
       [
         { text: '📊 وضعیت زنده', callback_data: 'menu:status' },
         { text: '📖 راهنما', callback_data: 'menu:help' },
+        { text: '🆘 پشتیبانی', callback_data: 'menu:support', style: 'danger' },
       ],
     ];
   if (isAdminUser) rows.push([{ text: '🛠 پنل مدیریت', callback_data: 'admin:panel', style: 'danger' }]);
