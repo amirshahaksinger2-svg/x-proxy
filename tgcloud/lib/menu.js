@@ -7,10 +7,8 @@ export const PROTOCOL_LABELS = {
 
 export function mainMenu(isAdminUser = false) {
   const rows = [
-      [
-        { text: '🇮🇷 پروکسی ایران', callback_data: 'get:telegram:all:random', style: 'success' },
-        { text: '🇮🇷 کانفیگ ایران', callback_data: 'get:vpn:all:random', style: 'success' },
-      ],
+      [{ text: '🇮🇷 دریافت پروکسی ایران', callback_data: 'get:telegram:all:random', style: 'success' }],
+      [{ text: '🇮🇷 دریافت کانفیگ ایران', callback_data: 'get:vpn:all:random', style: 'success' }],
       [
         { text: '📡 پروکسی تلگرام', callback_data: 'menu:telegram', style: 'primary' },
         { text: '🌐 کانفیگ VPN', callback_data: 'menu:vpn', style: 'primary' },
@@ -79,9 +77,6 @@ export function itemMenu(subsystem, protocol, mode, item) {
   const rows = [];
   const url = connectUrl(item);
   if (url) rows.push([{ text: '🔌 اتصال', url, style: 'success' }]);
-  rows.push([
-    { text: '⭐ ذخیره در پروکسی‌های من', callback_data: `fav:${subsystem}:${item?.id ?? 0}`, style: 'success' },
-  ]);
   rows.push([
     { text: '🔄 یکی دیگر', callback_data: `again:${subsystem}:${protocol}:${mode}`, style: 'primary' },
     { text: '🚨 گزارش خرابی', callback_data: `report:${subsystem}:${item?.id ?? 0}`, style: 'danger' },

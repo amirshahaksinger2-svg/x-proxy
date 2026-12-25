@@ -1,7 +1,7 @@
 import { api, db, tasks, cache, kv, fetch } from 'sdk';
 import { eq, and, asc, desc, inArray, sql } from 'sdk/db';
 import { telegramProxies, vpnConfigs, settings, users } from '../schema.js';
-import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS } from '../lib/menu.js';
+import { mainMenu, subsystemMenu, itemMenu, backMenu, PROTOCOL_LABELS, connectUrl } from '../lib/menu.js';
 import { registerUser, isRateLimited, quotaLeft, useQuota, DAILY_QUOTA, referralCount, resetAllQuotas } from '../lib/users.js';
 import { isMember, joinPrompt } from '../lib/membership.js';
 import { syncAll } from '../lib/sync.js';
@@ -123,6 +123,15 @@ async function deliver(send, userId, subsystem, protocol, mode, free = false, pr
     return;
   }
   if (!free) { try { await useQuota(subsystem, userId); } catch { /* خرابی موقت ذخیره‌سازی نباید تحویل را متوقف کند */ } }
+  // ذخیره خودکار در «پروکسی‌های من»
+  try {
+    const key = `favorites:${userId}`;
+    const list = (await kv.get(key)) || [];
+    if (!list.some((f) => f.link === item.link)) {
+      list.unshift({ subsystem, protocol: item.protocol, link: item.link });
+      await kv.set(key, list.slice(0, 20));
+    }
+  } catch { /* ذخیره خودکار نباید تحویل را متوقف کند */ }
   await out(prefix + itemText(item, free ? left : left - 1),
              itemMenu(subsystem, protocol, mode, item));
 }
@@ -271,10 +280,23 @@ export default async function (callbackQuery) {
   } else if (data === 'menu:favorites') {
     let list = [];
     try { list = (await kv.get(`favorites:${callbackQuery.from.id}`)) || []; } catch { list = []; }
+    // مواردی که قبلاً گرفته (از سابقه تحویل) هم اضافه می‌شوند.
+    for (const subsystem of ['telegram', 'vpn']) {
+      try {
+        const recent = (await kv.get(`recent:${subsystem}:${callbackQuery.from.id}`)) || [];
+        for (const id of recent.slice(0, 10)) {
+          const item = await db.select().from(TABLES[subsystem])
+            .where(eq(TABLES[subsystem].id, id)).get();
+          if (item && !list.some((f) => f.link === item.link)) {
+            list.push({ subsystem, protocol: item.protocol, link: item.link });
+          }
+        }
+      } catch { /* سابقه نباید بخش را خراب کند */ }
+    }
+    list = list.slice(0, 20);
     if (!list.length) {
-      await send('⭐ هنوز چیزی ذخیره نکرده‌ای. وقتی پروکسی یا کانفیگی وصل شد، دکمه «ذخیره در پروکسی‌های من» را بزن.', backMenu());
+      await send('⭐ هنوز پروکسی یا کانفیگی نگرفته‌ای؛ هر چه بگیری خودکار اینجا ذخیره می‌شود.', backMenu());
     } else {
-      const { connectUrl } = await import('../lib/menu.js');
       const rows = list.map((f, i) => {
         const url = connectUrl(f);
         return url
