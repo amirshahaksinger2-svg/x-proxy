@@ -143,7 +143,15 @@ async function statusText() {
       .where(eq(settings.key, `last_sync_${subsystem}`)).get();
     lines.push(`🕒 آخرین به‌روزرسانی: ${row?.value ? fmtDate(row.value) : '—'}`, '');
   }
-  lines.push('به‌روزرسانی خودکار: هر ۱۵ دقیقه');
+  try {
+    const iranP = await db.$count(telegramProxies,
+      and(eq(telegramProxies.status, 'healthy'), eq(telegramProxies.source, 'iran-verified')));
+    const iranC = await db.$count(vpnConfigs,
+      and(eq(vpnConfigs.status, 'healthy'), eq(vpnConfigs.source, 'iran-verified')));
+    lines.push(`🇮🇷 پروکسی ایران‌تأییدشده: ${iranP}`);
+    lines.push(`🇮🇷 کانفیگ ایران‌تأییدشده: ${iranC}`);
+  } catch { /* وضعیت زنده نباید کل گزارش را خراب کند */ }
+  lines.push('به‌روزرسانی مداوم از منبع‌ها');
   return lines.join('\n');
 }
 
@@ -244,6 +252,43 @@ export default async function (callbackQuery) {
         : '';
       await send('⚠️ ارسال فایل انجام نشد. چند دقیقه دیگر دوباره تلاش کن.' + detail, backMenu());
     }
+  } else if (data.startsWith('fav:')) {
+    const [, subsystem, idStr] = data.split(':');
+    const table = TABLES[subsystem];
+    const item = table ? await db.select().from(table)
+      .where(eq(table.id, Number(idStr))).get() : null;
+    if (item) {
+      try {
+        const key = `favorites:${callbackQuery.from.id}`;
+        const list = (await kv.get(key)) || [];
+        if (!list.some((f) => f.link === item.link)) {
+          list.unshift({ subsystem, protocol: item.protocol, link: item.link });
+          await kv.set(key, list.slice(0, 20));
+        }
+      } catch { /* ذخیره‌سازی نباید خطا بدهد */ }
+      await send('⭐ در «پروکسی‌های من» ذخیره شد ✅', mainMenu(await isAdmin(callbackQuery.from?.id)));
+    }
+  } else if (data === 'menu:favorites') {
+    let list = [];
+    try { list = (await kv.get(`favorites:${callbackQuery.from.id}`)) || []; } catch { list = []; }
+    if (!list.length) {
+      await send('⭐ هنوز چیزی ذخیره نکرده‌ای. وقتی پروکسی یا کانفیگی وصل شد، دکمه «ذخیره در پروکسی‌های من» را بزن.', backMenu());
+    } else {
+      const { connectUrl } = await import('../lib/menu.js');
+      const rows = list.map((f, i) => {
+        const url = connectUrl(f);
+        return url
+          ? [{ text: `🔌 اتصال ${i + 1} (${PROTOCOL_LABELS[f.protocol] || f.protocol})`, url, style: 'success' }]
+          : [{ text: `📋 کانفیگ ${i + 1}`, callback_data: `favshow:${i}`, style: 'primary' }];
+      });
+      rows.push([{ text: '🏠 منوی اصلی', callback_data: 'menu:main' }]);
+      await send('⭐ پروکسی‌ها و کانفیگ‌های ذخیره‌شده تو:', { inline_keyboard: rows });
+    }
+  } else if (data.startsWith('favshow:')) {
+    let list = [];
+    try { list = (await kv.get(`favorites:${callbackQuery.from.id}`)) || []; } catch { list = []; }
+    const f = list[Number(data.split(':')[1])];
+    await send(f ? 'برای کپی روی لینک بزن:\n`' + f.link + '`' : 'پیدا نشد.', backMenu());
   } else if (data === 'menu:status') {
     await send(await statusText(), backMenu());
   } else if (data === 'menu:help') {

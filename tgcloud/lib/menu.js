@@ -7,14 +7,16 @@ export const PROTOCOL_LABELS = {
 
 export function mainMenu(isAdminUser = false) {
   const rows = [
+      [{ text: '🇮🇷 پروکسی ایران', callback_data: 'get:telegram:all:random', style: 'success' }],
+      [{ text: '🇮🇷 کانفیگ ایران', callback_data: 'get:vpn:all:random', style: 'success' }],
       [{ text: '📡 پروکسی تلگرام', callback_data: 'menu:telegram', style: 'primary' }],
-      [{ text: '🌐 کانفیگ VPN', callback_data: 'menu:vpn', style: 'success' }],
+      [{ text: '🌐 کانفیگ VPN', callback_data: 'menu:vpn', style: 'primary' }],
+      [{ text: '⭐ پروکسی‌های من', callback_data: 'menu:favorites', style: 'primary' }],
       [{ text: '📥 دانلود برنامه‌ها', callback_data: 'menu:apps', style: 'success' }],
-      [{ text: '🕒 آخرین موارد', callback_data: 'menu:latest', style: 'primary' }],
       [{ text: '🔄 بروزرسانی منابع', callback_data: 'menu:refresh', style: 'success' }],
       [{ text: '🎁 دعوت دوستان', callback_data: 'menu:referral', style: 'success' }],
       [
-        { text: '📊 وضعیت مخزن', callback_data: 'menu:status' },
+        { text: '📊 وضعیت زنده', callback_data: 'menu:status' },
         { text: '📖 راهنما', callback_data: 'menu:help' },
       ],
     ];
@@ -37,7 +39,6 @@ export function subsystemMenu(subsystem) {
   rows.push([
     { text: '🎲 تصادفی', callback_data: `get:${subsystem}:all:random`, style: 'primary' },
     { text: '⚡ سریع‌ترین', callback_data: `get:${subsystem}:all:fastest`, style: 'success' },
-    { text: '🕒 جدیدترین', callback_data: `get:${subsystem}:all:latest`, style: 'primary' },
   ]);
   rows.push([{ text: '🔙 بازگشت', callback_data: 'menu:main' }]);
   return { inline_keyboard: rows };
@@ -70,6 +71,9 @@ export function itemMenu(subsystem, protocol, mode, item) {
   const rows = [];
   const url = connectUrl(item);
   if (url) rows.push([{ text: '🔌 اتصال', url, style: 'success' }]);
+  rows.push([
+    { text: '⭐ ذخیره در پروکسی‌های من', callback_data: `fav:${subsystem}:${item?.id ?? 0}`, style: 'success' },
+  ]);
   rows.push([
     { text: '🔄 یکی دیگر', callback_data: `again:${subsystem}:${protocol}:${mode}`, style: 'primary' },
     { text: '🚨 گزارش خرابی', callback_data: `report:${subsystem}:${item?.id ?? 0}`, style: 'danger' },
