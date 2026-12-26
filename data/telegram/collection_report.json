@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-25T23:11:58Z",
- "finished_at": "2026-12-25T23:12:00Z",
+ "started_at": "2026-12-26T00:14:47Z",
+ "finished_at": "2026-12-26T00:14:50Z",
  "sources_checked": 12,
- "sources_ok": 12,
- "collected": 3781,
- "duplicates": 944,
- "invalid": 14,
- "unique_candidates": 2837,
+ "sources_ok": 7,
+ "collected": 1458,
+ "duplicates": 175,
+ "invalid": 9,
+ "unique_candidates": 1283,
  "by_protocol": {
-  "mtproto": 933,
-  "socks5": 1904
+  "mtproto": 775,
+  "socks5": 508
  },
  "sources": [
   {
@@ -44,36 +44,39 @@
    "name": "kort0881/telegram-proxy-collector mtproto",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
-   "status": "ok",
-   "collected": 167,
-   "duplicates": 22,
-   "invalid": 4
+   "status": "error",
+   "collected": 0,
+   "duplicates": 0,
+   "invalid": 0,
+   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
   },
   {
    "name": "kort0881/telegram-proxy-collector socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
-   "status": "ok",
-   "collected": 37,
+   "status": "error",
+   "collected": 0,
    "duplicates": 0,
-   "invalid": 0
+   "invalid": 0,
+   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
   },
   {
    "name": "Surfboardv2ray/TGProto proxies",
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
-   "status": "ok",
-   "collected": 371,
-   "duplicates": 58,
-   "invalid": 1
+   "status": "error",
+   "collected": 0,
+   "duplicates": 0,
+   "invalid": 0,
+   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 243,
-   "duplicates": 243,
+   "collected": 317,
+   "duplicates": 46,
    "invalid": 0
   },
   {
@@ -82,25 +85,26 @@
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
    "collected": 326,
-   "duplicates": 95,
+   "duplicates": 83,
    "invalid": 0
   },
   {
    "name": "SoliSpirit/mtproto verified",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
-   "status": "ok",
-   "collected": 76,
-   "duplicates": 76,
-   "invalid": 0
+   "status": "error",
+   "collected": 0,
+   "duplicates": 0,
+   "invalid": 0,
+   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
   },
   {
    "name": "monosans/proxy-list socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 256,
-   "duplicates": 8,
+   "collected": 229,
+   "duplicates": 0,
    "invalid": 0
   },
   {
@@ -116,10 +120,11 @@
    "name": "TheSpeedX/PROXY-List socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
-   "status": "ok",
-   "collected": 1719,
-   "duplicates": 396,
-   "invalid": 0
+   "status": "error",
+   "collected": 0,
+   "duplicates": 0,
+   "invalid": 0,
+   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
   }
  ]
 }
