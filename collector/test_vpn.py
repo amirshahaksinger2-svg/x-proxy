@@ -352,14 +352,14 @@ def main():
          if e.get("server") and e.get("port")
          and (e.get("latency_ms") or 10**9) <= 500
          and e.get("protocol") != "hysteria2"],
-        key=lambda x: x.get("latency_ms") or 10**9)[:1200]
+        key=lambda x: x.get("latency_ms") or 10**9)[:400]  # سقف پروب، مثل پروکسی‌ها
     def probe_one(entry):
         try:
             return entry if iran_probe(entry) else None
         except Exception:
             return None
     iran_ok = 0
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         for entry in pool.map(probe_one, probe_pool):
             if entry:
                 entry["source"] = "iran-verified"

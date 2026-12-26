@@ -272,13 +272,16 @@ def main():
     candidates = [e for e in healthy.values()
                   if e.get("protocol") in ("mtproto", "socks5")]
     candidates.sort(key=lambda x: x.get("latency_ms") or 10**9)
+    # سقف پروب: پروب هزارتایی check-host را محدود می‌کند و نتیجه صفر می‌شود؛
+    # سریع‌ترین‌ها کافی‌اند و محافظ، بقیه برچسب‌های قبلی را نگه می‌دارد.
+    candidates = candidates[:400]
     iran_ok = 0
     def probe_one(entry):
         try:
             return entry if iran_probe(entry) else None
         except Exception:
             return None
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         for entry in pool.map(probe_one, candidates):
             if entry:
                 entry["source"] = "iran-verified"
