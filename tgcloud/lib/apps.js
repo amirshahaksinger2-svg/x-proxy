@@ -134,8 +134,13 @@ export async function sendApp(chatId, app) {
   let fileId = null;
   try { fileId = await kv.get(cacheKey); } catch { fileId = null; }
   if (fileId) {
-    await api.sendDocument({ chat_id: chatId, document: fileId, caption });
-    return;
+    try {
+      await api.sendDocument({ chat_id: chatId, document: fileId, caption });
+      return;
+    } catch {
+      // file_id کش‌شده ممکن است باطل شده باشد؛ کش را پاک و فایل را دوباره آپلود می‌کنیم.
+      try { await kv.delete(cacheKey); } catch { /* کش اختیاری است */ }
+    }
   }
   await api.sendMessage({ chat_id: chatId, text: `⏳ در حال آماده‌سازی فایل ${app.name} نسخه ${app.version}… چند لحظه صبر کن.` });
   const bytes = await downloadApk(app);
