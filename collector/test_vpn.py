@@ -19,7 +19,7 @@ import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -365,18 +365,33 @@ def main():
                 entry["source"] = "iran-verified"
                 entry["iran_verified_at"] = tested_at
                 iran_ok += 1
-    # محافظ: پروب ناموفق نباید مخزن ایران‌تأییدشده کانفیگ‌ها را صفر کند.
-    if iran_ok == 0:
+    # محافظ قوی: اگر پروب ایران در این نوبت صفر یا خیلی کمتر از نوبت قبل
+    # جواب داد (مثلاً محدودیت check-host)، برچسب ایران‌تأییدشده قبلیِ
+    # مواردی که هنوز سالم‌اند و تأییدشان کمتر از ۲۴ ساعت قدیمی است برگردد؛
+    # وگرنه مخزن ایران‌تأییدشده یک‌باره خالی می‌شود.
+    prev_iran = [e for e in previous
+                 if e.get("source") == "iran-verified" and e["hash"] in healthy]
+    if len(prev_iran) >= 20 and iran_ok < len(prev_iran) // 2:
         restored = 0
-        for entry in previous:
-            if entry.get("source") == "iran-verified" and entry["hash"] in healthy:
-                healthy[entry["hash"]]["source"] = "iran-verified"
-                if entry.get("iran_verified_at"):
-                    healthy[entry["hash"]]["iran_verified_at"] = entry["iran_verified_at"]
-                restored += 1
-        print(f"vpn iran probe returned 0; restored previous tags: {restored}",
-              file=sys.stderr)
-        iran_ok = restored
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
+        for entry in prev_iran:
+            cur = healthy[entry["hash"]]
+            if cur.get("source") == "iran-verified":
+                continue
+            try:
+                verified = datetime.strptime(entry.get("iran_verified_at", ""),
+                                             "%Y-%m-%dT%H:%M:%SZ")
+                verified = verified.replace(tzinfo=timezone.utc)
+            except Exception:
+                continue
+            if verified < cutoff:
+                continue
+            cur["source"] = "iran-verified"
+            cur["iran_verified_at"] = entry["iran_verified_at"]
+            restored += 1
+        print(f"vpn iran probe weak ({iran_ok} vs previous {len(prev_iran)}); "
+              f"restored previous iran-verified tags: {restored}", file=sys.stderr)
+        iran_ok += restored
     print(f"vpn iran-verified: {iran_ok}/{len(probe_pool)}", file=sys.stderr)
 
     items = sorted(healthy.values(),
