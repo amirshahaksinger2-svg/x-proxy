@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-26T13:53:57Z",
+ "updated_at": "2026-12-26T18:12:24Z",
  "subsystems": {
   "telegram": {
-   "healthy_total": 790,
+   "healthy_total": 891,
    "by_protocol": {
-    "mtproto": 703,
-    "socks5": 87,
+    "mtproto": 746,
+    "socks5": 145,
     "http": 0,
     "https": 0
    },
-   "avg_latency_ms": 1130,
-   "new_since_last_publish": 0,
-   "removed_since_last_publish": 0
+   "avg_latency_ms": 1191,
+   "new_since_last_publish": 122,
+   "removed_since_last_publish": 21
   },
   "vpn": {
    "healthy_total": 6957,
@@ -23,8 +23,8 @@
     "hysteria2": 64
    },
    "avg_latency_ms": 328,
-   "new_since_last_publish": 241,
-   "removed_since_last_publish": 49
+   "new_since_last_publish": 0,
+   "removed_since_last_publish": 0
   }
  }
 }
