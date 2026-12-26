@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-26T06:12:06Z",
- "finished_at": "2026-12-26T06:12:08Z",
+ "started_at": "2026-12-26T13:14:02Z",
+ "finished_at": "2026-12-26T13:14:05Z",
  "sources_checked": 12,
- "sources_ok": 9,
- "collected": 3290,
- "duplicates": 610,
- "invalid": 7,
- "unique_candidates": 2680,
+ "sources_ok": 12,
+ "collected": 3524,
+ "duplicates": 994,
+ "invalid": 13,
+ "unique_candidates": 2530,
  "by_protocol": {
-  "mtproto": 779,
-  "socks5": 1901
+  "mtproto": 943,
+  "socks5": 1587
  },
  "sources": [
   {
@@ -18,9 +18,9 @@
    "protocol": "mtproto-channel",
    "url": "https://t.me/s/ProxyMTProto",
    "status": "ok",
-   "collected": 35,
-   "duplicates": 5,
-   "invalid": 5
+   "collected": 32,
+   "duplicates": 3,
+   "invalid": 4
   },
   {
    "name": "zakky8 tested-from-Iran",
@@ -37,55 +37,52 @@
    "url": "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt",
    "status": "ok",
    "collected": 235,
-   "duplicates": 46,
+   "duplicates": 45,
    "invalid": 0
   },
   {
    "name": "kort0881/telegram-proxy-collector mtproto",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
-   "status": "error",
-   "collected": 0,
-   "duplicates": 0,
-   "invalid": 0,
-   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+   "status": "ok",
+   "collected": 161,
+   "duplicates": 22,
+   "invalid": 3
   },
   {
    "name": "kort0881/telegram-proxy-collector socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
-   "status": "error",
-   "collected": 0,
+   "status": "ok",
+   "collected": 39,
    "duplicates": 0,
-   "invalid": 0,
-   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+   "invalid": 0
   },
   {
    "name": "Surfboardv2ray/TGProto proxies",
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
-   "status": "error",
-   "collected": 0,
-   "duplicates": 0,
-   "invalid": 0,
-   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
+   "status": "ok",
+   "collected": 405,
+   "duplicates": 68,
+   "invalid": 3
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 321,
-   "duplicates": 48,
-   "invalid": 1
+   "collected": 298,
+   "duplicates": 298,
+   "invalid": 2
   },
   {
    "name": "ALIILAPRO/MTProtoProxy",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
-   "collected": 326,
-   "duplicates": 78,
+   "collected": 324,
+   "duplicates": 98,
    "invalid": 0
   },
   {
@@ -93,8 +90,8 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
    "status": "ok",
-   "collected": 76,
-   "duplicates": 76,
+   "collected": 89,
+   "duplicates": 89,
    "invalid": 0
   },
   {
@@ -102,8 +99,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 258,
-   "duplicates": 0,
+   "collected": 285,
+   "duplicates": 6,
    "invalid": 0
   },
   {
@@ -120,8 +117,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
    "status": "ok",
-   "collected": 1721,
-   "duplicates": 357,
+   "collected": 1338,
+   "duplicates": 365,
    "invalid": 0
   }
  ]
