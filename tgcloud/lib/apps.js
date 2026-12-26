@@ -29,7 +29,7 @@ export function appsText(apps) {
   const lines = ['📥 دانلود برنامه‌های اتصال کانفیگ', '', 'نسخه اندروید (arm64) — همیشه آخرین نسخه رسمی از GitHub:', ''];
   for (const a of apps) {
     lines.push(a.delivery === 'file'
-      ? `📦 ${a.name} — نسخه ${a.version} (${mb(a.size)}) — فایل نصب داخل ربات ارسال می‌شود`
+      ? `📦 ${a.name} — نسخه ${a.version} (${mb(a.size)}) — ${a.size > 28 * 1024 * 1024 ? 'با لینک مستقیم رسمی دانلود می‌شود' : 'فایل نصب داخل ربات ارسال می‌شود'}`
       : `🔗 ${a.name} — نسخه ${a.version} (${mb(a.size)}) — حجمش بالای سقف ارسال ربات است، با لینک مستقیم دانلود می‌شود`);
   }
   lines.push('🍎 Streisand — فقط آیفون، از اپ‌استور نصب می‌شود');
@@ -121,6 +121,21 @@ export async function sendApp(chatId, app) {
     await api.sendMessage({
       chat_id: chatId,
       text: `🔗 ${app.name} — نسخه ${app.version} (${mb(app.size)})\nحجم فایلش بالای سقف ارسال ربات (۵۰ مگابایت) است؛ از لینک مستقیم رسمی دانلودش کن 👇`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: `⬇️ دانلود ${app.name} ${app.version}`, url: app.url, style: 'success' }],
+          [{ text: '📥 برنامه‌ها', callback_data: 'menu:apps' }, { text: '🏠 منوی اصلی', callback_data: 'menu:main' }],
+        ],
+      },
+    });
+    return;
+  }
+  // فایل‌های بالای ۲۸ مگابایت در Serverless هنگام آماده‌سازی تایم‌اوت می‌خورند
+  // و بی‌صدا گم می‌شوند؛ آن‌ها با لینک مستقیم رسمی ارسال می‌شوند.
+  if (app.size > 28 * 1024 * 1024) {
+    await api.sendMessage({
+      chat_id: chatId,
+      text: `📦 ${app.name} — نسخه ${app.version} (${mb(app.size)})\nفایل نصب اندروید (arm64) — آخرین نسخه رسمی از GitHub\nاز دکمه زیر دانلودش کن و بعد از نصب، کانفیگ را داخل برنامه وارد کن 👇`,
       reply_markup: {
         inline_keyboard: [
           [{ text: `⬇️ دانلود ${app.name} ${app.version}`, url: app.url, style: 'success' }],
