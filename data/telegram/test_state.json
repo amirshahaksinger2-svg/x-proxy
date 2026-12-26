@@ -1,7 +1,7 @@
 {
  "offsets": {
   "mtproto": 0,
-  "socks5": 0,
+  "socks5": 800,
   "http": 0
  }
 }
