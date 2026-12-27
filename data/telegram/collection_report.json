@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-27T19:10:40Z",
- "finished_at": "2026-12-27T19:10:42Z",
+ "started_at": "2026-12-27T22:53:05Z",
+ "finished_at": "2026-12-27T22:53:06Z",
  "sources_checked": 12,
  "sources_ok": 12,
- "collected": 3792,
- "duplicates": 942,
- "invalid": 13,
- "unique_candidates": 2850,
+ "collected": 3287,
+ "duplicates": 961,
+ "invalid": 10,
+ "unique_candidates": 2326,
  "by_protocol": {
-  "mtproto": 994,
-  "socks5": 1856
+  "mtproto": 978,
+  "socks5": 1348
  },
  "sources": [
   {
@@ -18,8 +18,8 @@
    "protocol": "mtproto-channel",
    "url": "https://t.me/s/ProxyMTProto",
    "status": "ok",
-   "collected": 34,
-   "duplicates": 2,
+   "collected": 32,
+   "duplicates": 4,
    "invalid": 5
   },
   {
@@ -63,26 +63,26 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 415,
-   "duplicates": 50,
-   "invalid": 4
+   "collected": 421,
+   "duplicates": 62,
+   "invalid": 3
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 311,
-   "duplicates": 311,
-   "invalid": 2
+   "collected": 320,
+   "duplicates": 320,
+   "invalid": 0
   },
   {
    "name": "ALIILAPRO/MTProtoProxy",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
-   "collected": 342,
-   "duplicates": 90,
+   "collected": 350,
+   "duplicates": 104,
    "invalid": 0
   },
   {
@@ -90,8 +90,8 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
    "status": "ok",
-   "collected": 78,
-   "duplicates": 78,
+   "collected": 70,
+   "duplicates": 70,
    "invalid": 0
   },
   {
@@ -99,8 +99,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 213,
-   "duplicates": 2,
+   "collected": 224,
+   "duplicates": 1,
    "invalid": 0
   },
   {
@@ -117,8 +117,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
    "status": "ok",
-   "collected": 1691,
-   "duplicates": 353,
+   "collected": 1162,
+   "duplicates": 344,
    "invalid": 0
   }
  ]
