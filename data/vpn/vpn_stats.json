@@ -1,6 +1,6 @@
 {
  "subsystem": "vpn",
- "updated_at": "2026-12-27T23:29:17Z",
+ "updated_at": "2026-12-28T02:39:34Z",
  "healthy_total": 8021,
  "by_protocol": {
   "vless": 2561,
@@ -10,8 +10,8 @@
   "hysteria2": 77
  },
  "avg_latency_ms": 310,
- "new_since_last_publish": 199,
- "removed_since_last_publish": 72,
+ "new_since_last_publish": 0,
+ "removed_since_last_publish": 0,
  "last_collection": {
   "finished_at": "2026-12-27T23:18:52Z",
   "unique_candidates": 7255,
