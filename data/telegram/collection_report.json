@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2026-12-28T20:58:29Z",
- "finished_at": "2026-12-28T20:58:30Z",
+ "started_at": "2026-12-29T03:35:38Z",
+ "finished_at": "2026-12-29T03:35:42Z",
  "sources_checked": 12,
- "sources_ok": 12,
- "collected": 3882,
- "duplicates": 976,
- "invalid": 11,
- "unique_candidates": 2906,
+ "sources_ok": 11,
+ "collected": 4446,
+ "duplicates": 947,
+ "invalid": 8,
+ "unique_candidates": 3499,
  "by_protocol": {
-  "mtproto": 996,
-  "socks5": 1910
+  "mtproto": 1006,
+  "socks5": 2493
  },
  "sources": [
   {
@@ -45,16 +45,16 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
    "status": "ok",
-   "collected": 160,
-   "duplicates": 18,
-   "invalid": 1
+   "collected": 163,
+   "duplicates": 21,
+   "invalid": 2
   },
   {
    "name": "kort0881/telegram-proxy-collector socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
    "status": "ok",
-   "collected": 15,
+   "collected": 25,
    "duplicates": 0,
    "invalid": 0
   },
@@ -63,44 +63,45 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 438,
-   "duplicates": 66,
-   "invalid": 4
+   "collected": 449,
+   "duplicates": 67,
+   "invalid": 2
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 312,
-   "duplicates": 312,
-   "invalid": 2
+   "collected": 344,
+   "duplicates": 344,
+   "invalid": 0
   },
   {
    "name": "ALIILAPRO/MTProtoProxy",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
-   "collected": 339,
-   "duplicates": 100,
+   "collected": 363,
+   "duplicates": 124,
    "invalid": 0
   },
   {
    "name": "SoliSpirit/mtproto verified",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
-   "status": "ok",
-   "collected": 61,
-   "duplicates": 61,
-   "invalid": 0
+   "status": "error",
+   "collected": 0,
+   "duplicates": 0,
+   "invalid": 0,
+   "error": "HTTPError: HTTP Error 503: Backend.max_conn reached"
   },
   {
    "name": "monosans/proxy-list socks5",
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 179,
-   "duplicates": 0,
+   "collected": 217,
+   "duplicates": 1,
    "invalid": 0
   },
   {
@@ -117,8 +118,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
    "status": "ok",
-   "collected": 1792,
-   "duplicates": 372,
+   "collected": 2299,
+   "duplicates": 343,
    "invalid": 0
   }
  ]
