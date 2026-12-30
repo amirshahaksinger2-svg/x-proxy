@@ -14,6 +14,7 @@ hysteria2://5f9bc9fb-5e7b-46de-b745-b30ebdf2827d@213.178.141.155:443?sni=posting
 hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@212.34.137.105:443?insecure=0&sni=shorts.blog-forme.ru&obfs=&obfs-password=#%F0%9F%87%AC%F0%9F%87%AA%20%5BHY%5D%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D1%8F%20%231435%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
 hysteria2://a2685b4e2d5255fa9e0badc996ec8fbc@5.187.3.230:8443/?sni=de1.allgoodvpn.su#hysteria2-2201033746
 hysteria2://5wnfo81jw35128k0@31.76.27.151:48295/?obfs=salamander&obfs-password=141bykif4148rtll&sni=31.76.27.151#DE
+hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.217:58509#Rose%20%7C%20%F0%9F%87%B5%F0%9F%87%B1%20PL%20%7C%20HYSTERIA2%20%7C%206198
 hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?security=tls&sni=promo.betust.net#ProxyRift%20034
 hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@23.81.37.216:2443?sni=wa.freeguard.org#%F0%9F%87%B7%F0%9F%87%B8%20%5BHY%5D%20%D0%A1%D0%B5%D1%80%D0%B1%D0%B8%D1%8F%20%236107%20%7C%20%D0%A0%D0%BE%D1%81%D0%A2%D1%83%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C%20t.me%2Frjsxrd
 hysteria2://NL2026hy@147.45.149.88:8443?insecure=0&sni=nl.nobelchat.ru&obfs=salamander&obfs-password=SalamanderNL2026#🇳🇱
@@ -28,12 +29,12 @@ hysteria2://fuONZkOyTqFgecj0pfrlpP12@130.78.30.86:8445?security=tls&insecure=0&s
 hy2://fuONZkOyTqFgecj0pfrlpP12@130.78.30.86:8445?sni=app.cdninkerov.ru#%F0%9F%8C%80%20CYBERPORTAL%20%7C%20White%20Keys%20%23132%20t.me%2Frjsxrd
 hy2://9acefc01-f649-42f8-a09e-9d62414f140b@146.103.102.187:443?sni=docs.blog-forme.ru#Notorgames_0
 hysteria2://NL2026hy@147.45.149.88:8443?obfs=salamander&obfs-password=SalamanderNL2026&sni=nl.nobelchat.ru#Rose%20%7C%20HYSTERIA2%20%7C%20239
+hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@86.106.119.23:2443?sni=gr.freeguard.org#ProxyRift%20070
 hysteria2://5wnfo81jw35128k0@31.76.27.151:48295?sni=31.76.27.151&obfs=salamander&obfs-password=141bykif4148rtll#DE
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?insecure=0&sni=171.22.183.158#ProxyRift%20038
 hy2://M2NbFywBXjS9Ova8SgqRrQkp@de-tg.fastlanehosting.ru:443?#0093
 hy2://21a94b87-449a-4542-8537-af5f97599d5b@hy2.kipfel.dev:33000?#JP
 hy2://d4ca9415f0eac7897472e1e5b86d2e96@promo.betust.net:443?sni=promo.betust.net#Notorgames_0
-hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@94.183.164.119:24414?sni=harbor.blog-forme.ru#Rose%20%7C%20%F0%9F%87%B3%F0%9F%87%B1%20NL%20%7C%20HYSTERIA2%20%7C%2013393
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?sni=91.211.27.231#%F0%9F%87%B3%F0%9F%87%B1%20Amsterdam%203
 hysteria2://9acefc01-f649-42f8-a09e-9d62414f140b@212.34.137.105:443?insecure=0&sni=shorts.blog-forme.ru#ProxyRift%20051
 hysteria2://NL2026hy@147.45.149.88:8443?sni=nl.nobelchat.ru&path=%2f&obfs=salamander&obfs-password=SalamanderNL2026#🇳🇱
@@ -41,13 +42,11 @@ hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?sni=171.22
 hy2://8045f409-8bee-4719-9ca0-724d851628a3@187.54.4.240:443?sni=bg-hy2.static-s3.org#BG
 hysteria2://M2NbFywBXjS9Ova8SgqRrQkp@de-tg.fastlanehosting.ru:443?sni=de-tg.fastlanehosting.ru#Rose%20%7C%20%F0%9F%87%A9%F0%9F%87%AA%20DE%20%7C%20HYSTERIA2%20%7C%202784
 hysteria2://e795f042-4c9f-46d1-9d85-8816e0ff0cfb@fre.guren1.me:8443?sni=fre.guren1.me#Rose%20%7C%20%F0%9F%87%AD%F0%9F%87%B0%20HK%20%7C%20HYSTERIA2%20%7C%205581
-hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.217:58509#Rose%20%7C%20%F0%9F%87%B5%F0%9F%87%B1%20PL%20%7C%20HYSTERIA2%20%7C%2013390
 hysteria2://5wnfo81jw35128k0@31.76.27.151:48295?security=tls&obfs=salamander&obfs-password=141bykif4148rtll&insecure=0&sni=31.76.27.151#DE
 hy2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.217:58509#0169
 hysteria2://vn6ur865fuguzrhm@156.231.116.252:10646?alpn=h3&insecure=0&obfs=salamander&obfs-password=bstvav34c52yyiry&security=tls&sni=156.231.116.252#@Ariston_ch-384ms
 hysteria2://0c89122e-8757-4e76-bae2-c3b47d581b53@204.115.18.151:8443?sni=hk01.static-s3.org&insecure=0#HK
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?insecure=0&security=tls#NL
-hy2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?sni=91.211.27.231#Notorgames_0
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?sni=171.22.183.158#%5BOpenRay%5D%20%F0%9F%87%B5%F0%9F%87%B1PL-1
 hysteria2://fuONZkOyTqFgecj0pfrlpP12@130.78.30.86:8445?sni=app.cdninkerov.ru#%F0%9F%87%B3%F0%9F%87%B1NL_52%7C557KB%2Fs%7CM003-260806
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?security=tls&sni=app.streamru30.net#SG
@@ -56,6 +55,7 @@ hy2://e795f042-4c9f-46d1-9d85-8816e0ff0cfb@fre.guren1.me:8443?sni=fre.guren1.me#
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?sni=app.streamru30.net&path=%2f#SG
 hysteria2://5f9bc9fb-5e7b-46de-b745-b30ebdf2827d@194.146.47.110:443?sni=decoderkernel.newbuzideas.org&amp%3Bfp=firefox#%F0%9F%87%B9%F0%9F%87%B7%20%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F%20%7C%20%5BKP%5D
 hysteria2://2fdf0aa3-2133-471b-a20e-c1abcf3fee74@31.76.19.245:24446?sni=zerovpnn.duckdns.org#%F0%9F%94%92Pr0xySh4rk%F0%9F%A6%88%5BHYSTERIA2%5D%5B28%5D%5B%F0%9F%87%AB%F0%9F%87%AE%5D%5B0.2Mbps%5D%5B1801ms%5D
+hysteria2://7bd7c4aa-52c4-482c-bdcc-e7380fa6b5fe@82.117.87.133:20011?obfs=salamander&obfs-password=-bgbhGhG9yC-MCAQ6pJCHuycKqC7y9V5gXw_mKv8qpE&sni=metrics.prismix.cc#%F0%9F%87%AB%F0%9F%87%B7%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%231%20%7C%20181ms%20%7C%205.6%20Mbps
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?security=tls&insecure=0&sni=171.22.183.158#NL
 hysteria2://052933f5-18d3-4590-84e0-cb0d2a48d529@38.180.95.5:22881?obfs=salamander&obfs-password=w8uG5sRFPzP6Gb3B&sni=hk1031yd.luoyun2.com#%F0%9F%87%AD%F0%9F%87%B0%20%D0%93%D0%BE%D0%BD%D0%BA%D0%BE%D0%BD%D0%B3%20%231%20%7C%20305ms%20%7C%2012.3%20Mbps
 hysteria2://21a94b87-449a-4542-8537-af5f97599d5b@hy0.kipfel.dev:33000?sni=hy0.kipfel.dev#SG
@@ -66,7 +66,6 @@ hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?insecure=0&sni=hy2-au2.w
 hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?sni=app.streamru30.net&insecure=0#SG
 hy2://C0DD7bgChaltqnh%2FT2az6ijM@193.122.106.29:20000?obfs=salamander&obfs-password=C0DD7bgChaltqnh%2FT2az6ijM&sni=hy2-kr.whuiy.xyz#Notorgames_0
 hy2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&security=tls&sni=app.streamru30.net#%F0%9F%87%B8%F0%9F%87%AC%20SG%20%7C%20HY2%20%7C%20%40outlinereleasedkey%20%231%20%5Bmedium%5D
-hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&security=tls&sni=app.streamru30.net
 hysteria2://C0DD7bgChaltqnh%2FT2az6ijM@193.122.106.29:20000?obfs=salamander&obfs-password=C0DD7bgChaltqnh%2FT2az6ijM&sni=hy2-kr.whuiy.xyz#%F0%9F%94%92Pr0xySh4rk%F0%9F%A6%88%5BHYSTERIA2%5D%5B10%5D%5B%F0%9F%87%B0%F0%9F%87%B7%5D%5B39.3Mbps%5D%5B652ms%5D
 hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@103.97.91.17:2443?security=tls&insecure=0&sni=la.freeguard.org#Бесплатный
 hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@172.235.244.154:2443?sni=ja.freeguard.org#%F0%9F%87%AE%F0%9F%87%A9%20Indonesia%20899%20ms%20%C2%B7%2033%20h
@@ -76,6 +75,7 @@ hysteria2://aa1277571258a76e3274aa6bb30e38aa@48.102.166.185:443?obfs=salamander&
 hysteria2://1798449136%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AeegxCTkvj8Go8eBjADsyWdKtLR37V7rjCujzjESokc0@84.38.185.57:36117?alpn=h3&obfs=salamander&obfs-password=fbc3a41c559ee748addc954c9528734684c2235f486fed5d&sni=us3.lumacache.com#🇺🇸
 hysteria2://1798449136%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AeegxCTkvj8Go8eBjADsyWdKtLR37V7rjCujzjESokc0@84.38.185.57:36117?obfs=salamander&obfs-password=fbc3a41c559ee748addc954c9528734684c2235f486fed5d&sni=us3.lumacache.com&alpn=h3#%F0%9F%87%BA%F0%9F%87%B8%20Ashburn%201
 hysteria2://1Bao3iudBk7TXRea@45.92.160.85:8443?sni=ru4-selfsni-node.nekopass.ru#ProxyRift%20099
+hysteria2://7bd7c4aa-52c4-482c-bdcc-e7380fa6b5fe@82.117.87.133:20010?obfs=salamander&obfs-password=-bgbhGhG9yC-MCAQ6pJCHuycKqC7y9V5gXw_mKv8qpE&sni=g.play2go.gay#Бесплатный
 hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@103.97.91.17:2443?sni=la.freeguard.org#%F0%9F%94%92Pr0xySh4rk%F0%9F%A6%88%5BHYSTERIA2%5D%5B17%5D%5B%F0%9F%87%B3%F0%9F%87%AC%5D%5B14.3Mbps%5D%5B1297ms%5D
 hysteria2://1798670539%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AlZjQyqw25Ig4OsD1SaoOdeXfquAw56wka3ru_vqFayY@84.38.185.57:36109?obfs=salamander&obfs-password=9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f&sni=nl3.lumacache.com&alpn=h3#%F0%9F%87%B3%F0%9F%87%B1%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%235%20%7C%201185ms%20%7C%205.7%20Mbps
 hysteria2://dca14e9f-0501-4b65-b740-b801c09fd80c@zaobasg.890718.xyz:16435#%F0%9F%94%92Pr0xySh4rk%F0%9F%A6%88%5BHYSTERIA2%5D%5B07%5D%5B%F0%9F%87%B8%F0%9F%87%AC%5D%5B2.9Mbps%5D%5B973ms%5D
