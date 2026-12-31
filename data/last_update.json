@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T17:09:52Z",
+ "updated_at": "2026-12-31T18:05:22Z",
  "subsystems": {
   "telegram": {
    "healthy_total": 956,
@@ -10,21 +10,21 @@
     "https": 0
    },
    "avg_latency_ms": 1613,
-   "new_since_last_publish": 297,
-   "removed_since_last_publish": 334
-  },
-  "vpn": {
-   "healthy_total": 9940,
-   "by_protocol": {
-    "vless": 3333,
-    "vmess": 4156,
-    "trojan": 53,
-    "shadowsocks": 2306,
-    "hysteria2": 92
-   },
-   "avg_latency_ms": 314,
    "new_since_last_publish": 0,
    "removed_since_last_publish": 0
+  },
+  "vpn": {
+   "healthy_total": 10058,
+   "by_protocol": {
+    "vless": 3348,
+    "vmess": 4246,
+    "trojan": 52,
+    "shadowsocks": 2319,
+    "hysteria2": 93
+   },
+   "avg_latency_ms": 315,
+   "new_since_last_publish": 170,
+   "removed_since_last_publish": 52
   }
  }
 }
