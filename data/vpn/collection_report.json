@@ -1,19 +1,19 @@
 {
  "subsystem": "vpn",
- "started_at": "2026-12-31T23:26:25Z",
- "finished_at": "2026-12-31T23:26:26Z",
+ "started_at": "2027-01-01T03:57:36Z",
+ "finished_at": "2027-01-01T03:57:38Z",
  "sources_checked": 7,
  "sources_ok": 7,
- "collected": 12098,
- "duplicates": 2897,
- "invalid": 2307,
- "unique_candidates": 9201,
+ "collected": 11688,
+ "duplicates": 2609,
+ "invalid": 2239,
+ "unique_candidates": 9079,
  "by_protocol": {
-  "hysteria2": 932,
-  "shadowsocks": 1827,
-  "trojan": 172,
-  "vless": 4251,
-  "vmess": 2019
+  "hysteria2": 928,
+  "shadowsocks": 1775,
+  "trojan": 151,
+  "vless": 4194,
+  "vmess": 2031
  },
  "sources": [
   {
@@ -21,35 +21,35 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs.txt",
    "status": "ok",
-   "collected": 4031,
+   "collected": 4286,
    "duplicates": 0,
-   "invalid": 24
+   "invalid": 39
   },
   {
    "name": "barry-far vless",
    "protocol": "vless",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vless.txt",
    "status": "ok",
-   "collected": 3936,
-   "duplicates": 1301,
-   "invalid": 835
+   "collected": 3411,
+   "duplicates": 1042,
+   "invalid": 752
   },
   {
    "name": "barry-far vmess",
    "protocol": "vmess",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/vmess.txt",
    "status": "ok",
-   "collected": 740,
+   "collected": 729,
    "duplicates": 10,
-   "invalid": 26
+   "invalid": 32
   },
   {
    "name": "barry-far trojan",
    "protocol": "trojan",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/trojan.txt",
    "status": "ok",
-   "collected": 217,
-   "duplicates": 48,
+   "collected": 163,
+   "duplicates": 19,
    "invalid": 13
   },
   {
@@ -57,9 +57,9 @@
    "protocol": "shadowsocks",
    "url": "https://raw.githubusercontent.com/barry-far/V2ray-config/main/Splitted-By-Protocol/ss.txt",
    "status": "ok",
-   "collected": 2228,
+   "collected": 2156,
    "duplicates": 1522,
-   "invalid": 11
+   "invalid": 12
   },
   {
    "name": "MatinGhanbari hysteria2",
@@ -75,9 +75,9 @@
    "protocol": "hysteria2",
    "url": "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/hysteria2.txt",
    "status": "ok",
-   "collected": 921,
+   "collected": 918,
    "duplicates": 8,
-   "invalid": 1235
+   "invalid": 1228
   }
  ]
 }
