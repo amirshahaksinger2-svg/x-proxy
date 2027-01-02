@@ -41,13 +41,13 @@
     {
       "id": "hiddify",
       "name": "Hiddify",
-      "version": "v6.4.0",
+      "version": "v6.5.0",
       "file_name": "Hiddify-Android-arm64.apk",
-      "size": 68624564,
-      "url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-arm64.apk",
+      "size": 69075544,
+      "url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Android-arm64.apk",
       "delivery": "link",
-      "published_at": "2026-12-31T23:39:21Z"
+      "published_at": "2027-01-02T00:17:35Z"
     }
   ],
-  "updated_at": "2027-01-01T02:57:12.558210+00:00"
+  "updated_at": "2027-01-02T06:40:59.251804+00:00"
 }
