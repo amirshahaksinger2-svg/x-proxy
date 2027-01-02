@@ -1,16 +1,16 @@
 {
  "subsystem": "telegram",
- "started_at": "2027-01-02T00:34:56Z",
- "finished_at": "2027-01-02T00:34:58Z",
+ "started_at": "2027-01-02T07:05:28Z",
+ "finished_at": "2027-01-02T07:05:30Z",
  "sources_checked": 12,
  "sources_ok": 12,
- "collected": 4728,
- "duplicates": 1164,
- "invalid": 16,
- "unique_candidates": 3564,
+ "collected": 4868,
+ "duplicates": 1208,
+ "invalid": 63,
+ "unique_candidates": 3660,
  "by_protocol": {
-  "mtproto": 1107,
-  "socks5": 2457
+  "mtproto": 1118,
+  "socks5": 2542
  },
  "sources": [
   {
@@ -18,9 +18,9 @@
    "protocol": "mtproto-channel",
    "url": "https://t.me/s/ProxyMTProto",
    "status": "ok",
-   "collected": 38,
-   "duplicates": 6,
-   "invalid": 9
+   "collected": 35,
+   "duplicates": 4,
+   "invalid": 10
   },
   {
    "name": "zakky8 tested-from-Iran",
@@ -45,8 +45,8 @@
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt",
    "status": "ok",
-   "collected": 284,
-   "duplicates": 145,
+   "collected": 283,
+   "duplicates": 141,
    "invalid": 1
   },
   {
@@ -54,7 +54,7 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/socks5.txt",
    "status": "ok",
-   "collected": 24,
+   "collected": 38,
    "duplicates": 0,
    "invalid": 0
   },
@@ -63,18 +63,18 @@
    "protocol": "mixed",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
    "status": "ok",
-   "collected": 452,
-   "duplicates": 67,
-   "invalid": 3
+   "collected": 450,
+   "duplicates": 58,
+   "invalid": 26
   },
   {
    "name": "Surfboardv2ray/TGProto tested",
    "protocol": "mtproto",
    "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies-tested.txt",
    "status": "ok",
-   "collected": 326,
-   "duplicates": 326,
-   "invalid": 2
+   "collected": 331,
+   "duplicates": 331,
+   "invalid": 25
   },
   {
    "name": "ALIILAPRO/MTProtoProxy",
@@ -82,7 +82,7 @@
    "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
    "status": "ok",
    "collected": 493,
-   "duplicates": 136,
+   "duplicates": 134,
    "invalid": 0
   },
   {
@@ -99,8 +99,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
    "status": "ok",
-   "collected": 330,
-   "duplicates": 2,
+   "collected": 423,
+   "duplicates": 11,
    "invalid": 0
   },
   {
@@ -117,8 +117,8 @@
    "protocol": "socks5",
    "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
    "status": "ok",
-   "collected": 2202,
-   "duplicates": 393,
+   "collected": 2236,
+   "duplicates": 440,
    "invalid": 0
   }
  ]
